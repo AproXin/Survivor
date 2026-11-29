@@ -36,7 +36,7 @@ func setup(target: InkMain) -> void:
 	scenery = make_scenery(20261125)
 	queue_redraw()
 
-func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float, facing: float, tint: Color = Color.WHITE, move_dir: Vector2 = Vector2.ZERO) -> bool:
+func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float, facing: float, tint: Color = Color.WHITE, move_dir: Vector2 = Vector2.ZERO, scale_xy: Vector2 = Vector2.ONE, pos_offset: Vector2 = Vector2.ZERO) -> bool:
 	if sprite_bank == null or not sprite_bank.has_sheet(key):
 		return false
 	var sheet: Dictionary = sprite_bank.get_sheet(key)
@@ -55,10 +55,17 @@ func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float
 	var frame_w: float = region.size.x if region.size.x > 0.0 else float(sheet.frame_size)
 	var scale_val: float = float(sheet.scale)
 	var draw_sz: float = float(sheet.frame_size) * scale_val
+	var draw_w: float = draw_sz * scale_xy.x
+	var draw_h: float = draw_sz * scale_xy.y
 	var off_y: float = float(sheet.offset_y)
 	var pivot_x: float = float(fdata.get("pivot_x", frame_w * 0.5))
-	var dst_x: float = pos.x - (((frame_w - pivot_x) if flip_x else pivot_x) * scale_val)
-	var dst := Rect2(dst_x, pos.y - draw_sz * 0.5 + off_y, -draw_sz if flip_x else draw_sz, draw_sz)
+	var frame_h: float = region.size.y if region.size.y > 0.0 else float(sheet.frame_size)
+	var pivot_y: float = float(fdata.get("pivot_y", float(sheet.get("anchor_y", frame_h - 6.0))))
+	var draw_pos: Vector2 = pos + pos_offset
+	var dst_x: float = draw_pos.x - (((frame_w - pivot_x) if flip_x else pivot_x) * scale_val * scale_xy.x)
+	var foot_y: float = draw_pos.y + 12.0
+	var dst_y: float = foot_y - (pivot_y * scale_val * scale_xy.y)
+	var dst := Rect2(dst_x, dst_y, -draw_w if flip_x else draw_w, draw_h)
 	draw_texture_rect_region(tex, dst, region, tint)
 	return true
 
@@ -564,14 +571,9 @@ func _draw_taboo_zones(palette: Dictionary) -> void:
 				draw_circle(pp + Vector2(0.0, -22.0), 5.5, palette.bone_bright)
 				draw_circle(pp + Vector2(0.0, -22.0), 1.8, palette.vermilion)
 			draw_string(body_font, fp + Vector2(-42.0, -44.0), "送葬鬼队", HORIZONTAL_ALIGNMENT_CENTER, 84.0, 14, palette.vermilion_bright)
+	InkCombatVfx.draw_enemy_ground_telegraphs(self, sim.enemies, palette, visual_time)
 	for aoe in sim.boss_aoes:
-		var ap: Vector2 = aoe.pos
-		var ar: float = float(aoe.radius)
-		var max_c: float = maxf(0.01, float(aoe.max_charge))
-		var u: float = 1.0 - clampf(float(aoe.charge) / max_c, 0.0, 1.0)
-		draw_circle(ap, ar * u, Color(palette.vermilion, 0.22 + u * 0.24))
-		draw_arc(ap, ar, 0.0, TAU, 40, Color(palette.vermilion_bright, 0.85), 2.4, true)
-		draw_string(title_font, ap + Vector2(-12.0, 10.0), "敕", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color(palette.vermilion_bright, 0.7 + u * 0.3))
+		InkCombatVfx.draw_ground_aoe(self, aoe, palette, visual_time, title_font)
 
 func _draw_gems(palette: Dictionary, cam_pos: Vector2, vs: Vector2) -> void:
 	var half_w := vs.x * 0.55
@@ -609,8 +611,15 @@ func _draw_gems(palette: Dictionary, cam_pos: Vector2, vs: Vector2) -> void:
 
 func _draw_afterimages(palette: Dictionary) -> void:
 	for img in sim.afterimages:
-		var alpha: float = clampf(float(img.life) / maxf(0.01, float(img.max_life)), 0.0, 1.0) * 0.45
+		var alpha: float = clampf(float(img.life) / maxf(0.01, float(img.max_life)), 0.0, 1.0) * 0.52
 		var p: Vector2 = img.pos
+		var img_realm: String = str(img.get("realm", "mortal"))
+		var img_face: String = str(img.get("face", "sheng"))
+		var img_facing: float = float(img.get("facing", 1.0))
+		var img_key: String = "player_mortal" if img_realm == "mortal" else ("player_sheng" if img_face == "sheng" else "player_dan")
+		var tint_col: Color = Color(palette.amber_bright if img_realm == "mortal" else palette.bone_bright, alpha)
+		if _try_draw_sprite(img_key, p, "attack", 0.14, img_facing, tint_col, Vector2(img_facing, 0.0)):
+			continue
 		draw_circle(p + Vector2(0.0, -14.0), 18.0, Color(palette.bone_bright, alpha * 0.35))
 		draw_rect(Rect2(p + Vector2(-12.0, -24.0), Vector2(24.0, 38.0)), Color(palette.bone, alpha))
 		draw_circle(p + Vector2(0.0, -31.0), 10.0, Color(palette.bone_bright, alpha))
@@ -885,7 +894,7 @@ func _draw_player(palette: Dictionary) -> void:
 		p_anim_t = maxf(0.0, 0.60 - sim.player_flip_anim)
 	elif sim.player_attack_anim > 0.0:
 		p_state = "attack"
-		p_anim_t = maxf(0.0, 0.48 - sim.player_attack_anim)
+		p_anim_t = maxf(0.0, sim.player_attack_duration - sim.player_attack_anim)
 	elif moving:
 		p_state = "move"
 		p_anim_t = sim.player.walk * 0.0055
@@ -895,8 +904,11 @@ func _draw_player(palette: Dictionary) -> void:
 	if sim.switch_anim_timer > 0.0:
 		var sw_ratio: float = clampf(sim.switch_anim_timer / 0.60, 0.0, 1.0)
 		draw_arc(pos + Vector2(0.0, -10.0), 26.0 + (1.0 - sw_ratio) * 24.0, 0.0, TAU, 28, Color(palette.amber_bright, sw_ratio * 0.62), 2.4, true)
-	var p_dir: Vector2 = sim.player.get("facing_dir", Vector2(float(sim.player.facing), 0.0))
-	if _try_draw_sprite(p_key, pos, p_state, p_anim_t, float(sim.player.facing), Color.WHITE, p_dir):
+	var p_dir: Vector2 = sim.player_attack_dir if sim.player_attack_anim > 0.0 else sim.player.get("facing_dir", Vector2(float(sim.player.facing), 0.0))
+	var atk_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(sim.player_attack_anim, sim.player_attack_duration, sim.player_attack_dir, sim.player_attack_style)
+	var p_offset: Vector2 = atk_motion.get("offset", Vector2.ZERO)
+	var p_scale: Vector2 = atk_motion.get("scale", Vector2.ONE)
+	if _try_draw_sprite(p_key, pos, p_state, p_anim_t, float(sim.player.facing), Color.WHITE, p_dir, p_scale, p_offset):
 		return
 	var bob := sin(sim.player.walk * 0.09) * 2.6 if moving else sin(visual_time * 2.8) * 0.8
 	var stride := sin(sim.player.walk * 0.09) * 5.0 if moving else 0.0
@@ -1026,11 +1038,17 @@ func _draw_enemy(enemy: Dictionary, palette: Dictionary) -> void:
 	var is_elite := bool(enemy.get("is_elite", false))
 	var kind: String = str(enemy.kind)
 	var e_facing: float = 1.0 if (float(sim.player.pos.x) >= pos.x) else -1.0
-	var is_attacking: bool = float(enemy.get("charge_active", 0.0)) > 0.0 or float(enemy.get("charge_windup", 0.0)) > 0.0 or float(enemy.get("pounce_timer", 0.0)) > 0.0
+	var atk_anim: float = float(enemy.get("attack_anim", 0.0))
+	var is_attacking: bool = atk_anim > 0.0 or float(enemy.get("charge_active", 0.0)) > 0.0 or float(enemy.get("charge_windup", 0.0)) > 0.0 or float(enemy.get("pounce_active", 0.0)) > 0.0
 	var e_state: String = "hit" if flash else ("attack" if is_attacking else "walk")
-	if _try_draw_sprite(kind, pos, e_state, visual_time + anim_phase, e_facing, Color(1.4, 1.4, 1.4, 1.0) if flash else Color.WHITE, sim.player.pos - pos):
+	var e_anim_t: float = maxf(0.0, 0.48 - atk_anim) if (e_state == "attack" and atk_anim > 0.0) else (visual_time + anim_phase)
+	var e_atk_dir: Vector2 = enemy.get("attack_dir", sim.player.pos - pos)
+	var e_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(atk_anim, 0.48, e_atk_dir, "enemy") if (e_state == "attack" and atk_anim > 0.0) else {"offset": Vector2.ZERO, "scale": Vector2.ONE}
+	var e_off: Vector2 = e_motion.get("offset", Vector2.ZERO)
+	var e_scl: Vector2 = e_motion.get("scale", Vector2.ONE)
+	if _try_draw_sprite(kind, pos, e_state, e_anim_t, e_facing, Color(1.4, 1.4, 1.4, 1.0) if flash else Color.WHITE, sim.player.pos - pos, e_scl, e_off):
 		if float(enemy.get("slow_timer", 0.0)) > 0.0:
-			draw_arc(pos + Vector2(0.0, 12.0), 19.0, 0.0, TAU, 18, Color(palette.amber, 0.72), 1.8, true)
+			InkCombatVfx.draw_slow_seal(self, pos, float(enemy.radius), palette, visual_time)
 		if (is_elite or kind == "punisher") and kind != "boss_magistrate":
 			var bw := 44.0
 			var ratio := clampf(float(enemy.hp) / maxf(1.0, float(enemy.max_hp)), 0.0, 1.0)
@@ -1186,7 +1204,7 @@ func _draw_enemy(enemy: Dictionary, palette: Dictionary) -> void:
 			draw_line(pos + Vector2(-12.0, -12.0), pos + Vector2(-26.0, 8.0), palette.bone_dark, 5.0)
 			draw_line(pos + Vector2(12.0, -12.0), pos + Vector2(26.0, 8.0), palette.bone_dark, 5.0)
 	if float(enemy.get("slow_timer", 0.0)) > 0.0:
-		draw_arc(pos + Vector2(0.0, 14.0), float(enemy.radius) + 6.0, 0.0, TAU, 18, Color(palette.amber_bright, 0.55), 1.8, true)
+		InkCombatVfx.draw_slow_seal(self, pos, float(enemy.radius), palette, visual_time)
 	# Elite / Punisher HP bar (Boss has dedicated top HUD bar)
 	if (is_elite or kind == "punisher") and kind != "boss_magistrate":
 		var bw := 44.0
@@ -1198,57 +1216,13 @@ func _draw_enemy(enemy: Dictionary, palette: Dictionary) -> void:
 # --- Combat VFX ---
 func _draw_combat_vfx(palette: Dictionary) -> void:
 	for eb in sim.enemy_bullets:
-		var bp: Vector2 = eb.pos
-		var br: float = float(eb.radius)
-		var bc: Color = eb.get("color", palette.sage_light)
-		draw_circle(bp, br * 1.8, Color(bc, 0.22))
-		draw_circle(bp, br, bc)
-		draw_circle(bp, br * 0.45, palette.bone_bright)
+		InkCombatVfx.draw_enemy_bullet(self, eb, palette, visual_time)
 	for projectile in sim.projectiles:
-		var from: Vector2 = projectile.from
-		var to: Vector2 = projectile.to
-		var max_l: float = maxf(0.01, float(projectile.get("max_life", 0.22)))
-		var t: float = 1.0 - clampf(float(projectile.life) / max_l, 0.0, 1.0)
-		var head := from.lerp(to, minf(1.0, t * 1.45))
-		var tail := from.lerp(to, maxf(0.0, t * 1.45 - 0.55))
-		var alpha := 1.0 - t * 0.85
-		draw_line(tail, head, Color(palette.amber, 0.35 * alpha), 9.0)
-		draw_line(tail, head, Color(palette.amber_bright, 0.90 * alpha), 3.0)
-		draw_circle(head, 11.0 * alpha, Color(palette.amber, 0.25 * alpha))
-		draw_circle(head, 5.5 * alpha, Color(palette.amber_bright, alpha))
+		InkCombatVfx.draw_lantern_projectile(self, projectile, palette, visual_time)
 	for slash in sim.slashes:
-		var pos: Vector2 = slash.pos
-		var max_l: float = maxf(0.01, float(slash.get("max_life", 0.24)))
-		var u: float = 1.0 - clampf(float(slash.life) / max_l, 0.0, 1.0)
-		var alpha := (1.0 - u)
-		var face_kind: String = str(slash.face)
-		if face_kind == "flip":
-			var r: float = float(slash.radius) * (0.35 + u * 0.85)
-			draw_arc(pos, r, 0.0, TAU, 48, Color(palette.amber_bright, alpha * 0.85), 6.0 * alpha + 1.5, true)
-			draw_arc(pos, r * 0.78, 0.0, TAU, 40, Color(palette.bone_bright, alpha * 0.7), 3.0 * alpha + 1.0, true)
-		elif face_kind == "gonglu":
-			var r: float = float(slash.radius) * (0.25 + u * 0.80)
-			draw_arc(pos, r, 0.0, TAU, 44, Color(palette.amber, alpha * 0.85), 5.0 * alpha + 1.5, true)
-		elif face_kind == "lantern_cone":
-			var ang_l: float = float(slash.get("angle", 0.0))
-			var cone_h: float = float(slash.get("cone_rad", deg_to_rad(120.0))) * 0.5
-			var r_l: float = float(slash.radius) * (0.45 + u * 0.65)
-			draw_arc(pos, r_l, ang_l - cone_h, ang_l + cone_h, 24, Color(palette.amber_bright, alpha * 0.90), 8.5 * alpha + 2.0, true)
-			draw_arc(pos, r_l * 0.72, ang_l - cone_h * 0.85, ang_l + cone_h * 0.85, 20, Color(palette.amber, alpha * 0.55), 5.0 * alpha + 1.0, true)
-		elif face_kind == "sheng":
-			var ang: float = float(slash.get("angle", 0.0))
-			var r: float = float(slash.radius)
-			var dir_s: Vector2 = Vector2(cos(ang), sin(ang))
-			var tip_s: Vector2 = pos + dir_s * (r * (0.35 + u * 0.70))
-			var start_s: Vector2 = pos + dir_s * (r * maxf(0.0, u * 0.45 - 0.1))
-			draw_line(start_s, tip_s, Color(palette.grey_light, alpha * 0.55), 14.0 * alpha + 2.0)
-			draw_line(start_s, tip_s, Color(palette.bone_bright, alpha * 0.96), 5.0 * alpha + 1.5)
-		else:
-			var ang: float = float(slash.get("angle", 0.0))
-			var half_d: float = float(slash.get("cone_rad", deg_to_rad(220.0))) * 0.5
-			var r: float = float(slash.radius) * (0.82 + u * 0.22)
-			draw_arc(pos, r, ang - half_d, ang + half_d, 32, Color(palette.bone_bright, alpha * 0.88), 8.0 * alpha + 2.0, true)
-			draw_arc(pos, r * 0.84, ang - half_d * 0.85, ang + half_d * 0.85, 26, Color(palette.bone, alpha * 0.62), 5.0 * alpha + 1.0, true)
+		InkCombatVfx.draw_slash(self, slash, palette, visual_time)
+	for imp in sim.hit_impacts:
+		InkCombatVfx.draw_hit_impact(self, imp, palette)
 	for pt in sim.particles:
 		var max_l: float = maxf(0.01, float(pt.get("max_life", 0.35)))
 		var alpha := clampf(float(pt.life) / max_l, 0.0, 1.0)
@@ -1257,10 +1231,13 @@ func _draw_combat_vfx(palette: Dictionary) -> void:
 	for floater in sim.floaters:
 		var pos: Vector2 = floater.pos
 		var max_l: float = maxf(0.01, float(floater.get("max_life", 0.68)))
-		var alpha := clampf(float(floater.life) / max_l, 0.0, 1.0)
-		var fsize := int(16.0 * float(floater.get("scale", 1.0)))
+		var u: float = 1.0 - clampf(float(floater.life) / max_l, 0.0, 1.0)
+		var alpha: float = clampf(float(floater.life) / max_l, 0.0, 1.0)
+		var pop: float = lerpf(1.38, 1.0, minf(1.0, u / 0.22))
+		var fsize: int = maxi(10, int(16.0 * float(floater.get("scale", 1.0)) * pop))
 		var col: Color = floater.get("color", palette.bone_bright)
-		draw_string(number_font, pos + Vector2(1.0, 1.0), str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, -1.0, fsize, Color(palette.ink_deep, alpha * 0.85))
+		draw_string(number_font, pos + Vector2(1.5, 1.5), str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, -1.0, fsize, Color(palette.ink_deep, alpha * 0.90))
+		draw_string(number_font, pos + Vector2(-1.0, 0.0), str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, -1.0, fsize, Color(palette.ink_deep, alpha * 0.55))
 		draw_string(number_font, pos, str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, -1.0, fsize, Color(col, alpha))
 
 func _draw_moon(palette: Dictionary, viewport_size: Vector2) -> void:

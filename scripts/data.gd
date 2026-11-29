@@ -32,8 +32,9 @@ const PLAYER_BASE := {
 	"flip_blast_damage": 24.0,
 	"lantern_interval": 0.95,
 	"lantern_damage": 24.0,
-	"lantern_range": 105.0,
-	"lantern_cone_deg": 120.0,
+	"lantern_range": 240.0,
+	"lantern_projectile_speed": 440.0,
+	"lantern_projectile_radius": 11.0,
 	"lantern_slow_mult": 0.85,
 	"lantern_slow_sec": 0.60,
 	"sheng_interval": 0.50,
@@ -50,13 +51,14 @@ const PLAYER_BASE := {
 
 const COMBAT_BASELINE := {
 	"mortal": {
-		"name_zh": "提灯少年 · 灯火照魂",
-		"role_zh": "扇形范围 / 减速控场",
+		"name_zh": "提灯少年 · 提灯火球",
+		"role_zh": "单体远程 / 减速灼魂",
 		"damage": 24.0,
 		"interval": 0.95,
 		"dps": 25.3,
-		"range": 105.0,
-		"cone_deg": 120.0,
+		"range": 240.0,
+		"projectile_speed": 440.0,
+		"target_mode": "single",
 		"slow_pct": 15.0,
 		"slow_sec": 0.60,
 	},
@@ -94,7 +96,7 @@ const ENEMY_TABLE := {
 	"boss_magistrate": {"name": "纸扎判官", "hp": 720.0, "speed": 78.0, "damage": 18.0, "xp": 60.0, "coins": 28, "radius": 38.0, "is_elite": true, "is_boss": true, "biome": "spectral"},
 	"wolf": {"name": "山狼", "hp": 22.0, "speed": 94.0, "damage": 7.0, "xp": 3.0, "coins": 0, "radius": 16.0, "is_elite": false, "is_boss": false, "biome": "day"},
 	"boar": {"name": "野猪", "hp": 52.0, "speed": 62.0, "damage": 12.0, "xp": 5.0, "coins": 1, "radius": 21.0, "is_elite": false, "is_boss": false, "biome": "day"},
-	"treant": {"name": "树妖", "hp": 64.0, "speed": 44.0, "damage": 10.0, "xp": 6.0, "coins": 2, "radius": 24.0, "is_elite": false, "is_boss": false, "biome": "day"},
+	"treant": {"name": "树妖", "hp": 64.0, "speed": 44.0, "damage": 10.0, "xp": 6.0, "coins": 2, "radius": 25.0, "is_elite": false, "is_boss": false, "biome": "day"},
 	"shanxiao": {"name": "山魈", "hp": 185.0, "speed": 68.0, "damage": 15.0, "xp": 18.0, "coins": 6, "radius": 30.0, "is_elite": true, "is_boss": false, "biome": "day"},
 }
 
@@ -267,7 +269,7 @@ const FULL_UPGRADE_POOL := [
 	{"id": "crane", "name": "云韶引魂鹤", "en_name": "Soul-Guiding Crane", "category": "世界道具", "max_level": 3, "description": "远距汲取墨魄宝石，立于人间回补气血。", "en_description": "Draw distant gems; restore HP over time in human world."},
 	{"id": "sword", "name": "云韶断妄刃", "en_name": "Severing Blade", "category": "形态 · 生", "max_level": 4, "description": "武生剑气伤害 +4，出剑间隔 -0.03s。", "en_description": "Sheng sword: +4 dmg, -0.03s interval."},
 	{"id": "sleeve_spin", "name": "白绫回风袖", "en_name": "Wind-Whirl Sleeve", "category": "形态 · 旦", "max_level": 4, "description": "青衣水袖范围 +18，伤害 +3，转速加快。", "en_description": "Dan sleeve: +18 range, +3 dmg, faster spin."},
-	{"id": "lantern_fire", "name": "照夜长明火", "en_name": "Everlasting Flame", "category": "形态 · 少年", "max_level": 4, "description": "少年灯火伤害 +5，照耀半径 +15。", "en_description": "Boy soul flame: +5 dmg, +15 radius."},
+	{"id": "lantern_fire", "name": "照夜长明火", "en_name": "Everlasting Flame", "category": "形态 · 少年", "max_level": 4, "description": "少年灯火球伤害 +5，射程 +28。", "en_description": "Boy lantern fireball: +5 dmg, +28 range."},
 	{"id": "mask_freeze", "name": "破煞油彩", "en_name": "Warding Greasepaint", "category": "变脸与破界", "max_level": 3, "description": "翻界定格伤害 +10，翻界后获 1 秒无敌。", "en_description": "Flip burst +10 dmg; gain 1s invuln on flip."},
 	{"id": "troupe_gong", "name": "云韶金锣", "en_name": "Golden Troupe Gong", "category": "行当通用", "max_level": 3, "description": "三形态普攻伤害全量 +2，声震百鬼。", "en_description": "All forms attack damage +2 across the board."},
 	{"id": "gonglu", "name": "戏台催阵鼓", "en_name": "Urgent Stage Drum", "category": "行当通用", "max_level": 3, "description": "每 5 秒轰出震波击退近敌，间隔再缩短。", "en_description": "Shockwave every 5s knocks back foes; cooldown reduced."},

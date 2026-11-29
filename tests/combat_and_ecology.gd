@@ -51,15 +51,23 @@ func _initialize() -> void:
 	_check(is_equal_approx(float(sheng_b.get("damage", 0.0)), 13.0), "sheng baseline dmg must be 13")
 	_check(is_equal_approx(float(dan_b.get("damage", 0.0)), 28.0), "dan baseline dmg must be 28")
 
-	# Test mortal 120° fan cone & 15% slow
+	# Test mortal single-target flying fireball & 15% slow (must hit ONLY 1 enemy)
 	sim.enemies.clear()
+	sim.projectiles.clear()
 	sim.spawn_enemy("jiangshi", Vector2(70.0, 0.0))
-	sim.spawn_enemy("jiangshi", Vector2(65.0, 28.0))
+	sim.spawn_enemy("jiangshi", Vector2(120.0, 42.0))
 	sim.attack_timer = 0.0
 	sim.flip_freeze = 0.0
 	sim.update_combat(0.016)
-	_check(sim.enemies.size() == 2 and float(sim.enemies[0].hp) < 48.0 and float(sim.enemies[1].hp) < 48.0, "mortal lantern cone must hit multiple foes inside 120 deg")
-	_check(float(sim.enemies[0].get("slow_timer", 0.0)) > 0.0, "mortal lantern cone must apply 0.6s slow")
+	_check(sim.projectiles.size() == 1 and str(sim.projectiles[0].get("kind", "")) == "lantern_fireball", "mortal attack must launch 1 single-target lantern_fireball projectile")
+	for _step in range(18):
+		sim.update_effects(0.02)
+	var mortal_hit_cnt: int = 0
+	for e_m in sim.enemies:
+		if float(e_m.hp) < 48.0:
+			mortal_hit_cnt += 1
+	_check(mortal_hit_cnt == 1 and float(sim.enemies[0].hp) < 48.0 and is_equal_approx(float(sim.enemies[1].hp), 48.0), "mortal fireball must strictly damage only 1 target")
+	_check(float(sim.enemies[0].get("slow_timer", 0.0)) > 0.0, "mortal fireball hit must apply 0.6s slow to that single target")
 
 	# Test sheng straight line pierce (up to 3 enemies)
 	sim.enemies.clear()
@@ -135,6 +143,78 @@ func _initialize() -> void:
 	# Fallback check: querying move_up on 1-dir sheet must gracefully fall back to move
 	var fb_rect: Rect2 = bank.get_frame_region("player_dan", "move", 0.0, "up")
 	_check(fb_rect.size.x == 96.0, "directional query on 1-dir sheet must gracefully fall back to base state")
+
+	# 5. All-Character Attack VFX & Body Motion Contracts
+	var vfx_sim: InkMain = _new_main()
+	await process_frame
+	vfx_sim.start_full_vigil()
+	vfx_sim.player.pos = Vector2.ZERO
+	vfx_sim.enemies.clear()
+	# Hero Mortal single-target fireball -> lantern_cast slash + lantern_fireball projectile -> lantern hit impact on collision
+	vfx_sim.spawn_enemy("jiangshi", Vector2(72.0, 0.0))
+	vfx_sim.attack_timer = 0.0
+	vfx_sim.flip_freeze = 0.0
+	vfx_sim.update_combat(0.016)
+	_check(vfx_sim.projectiles.size() == 1 and str(vfx_sim.projectiles[0].get("kind", "")) == "lantern_fireball", "mortal attack must emit single lantern_fireball projectile")
+	for _fstep in range(18):
+		vfx_sim.update_effects(0.02)
+	_check(vfx_sim.hit_impacts.size() >= 1 and str(vfx_sim.hit_impacts[0].get("kind", "")) == "lantern", "mortal fireball impact must emit lantern hit impact")
+	# Hero Sheng thrust -> pierce_points + afterimage + sheng hit impact
+	vfx_sim.realm = "spectral"
+	vfx_sim.face = "sheng"
+	vfx_sim.slashes.clear()
+	vfx_sim.hit_impacts.clear()
+	vfx_sim.afterimages.clear()
+	vfx_sim.enemies.clear()
+	vfx_sim.spawn_enemy("jiangshi", Vector2(55.0, 0.0))
+	vfx_sim.spawn_enemy("jiangshi", Vector2(95.0, 0.0))
+	vfx_sim.attack_timer = 0.0
+	vfx_sim.update_combat(0.016)
+	_check(vfx_sim.slashes.size() >= 1 and (vfx_sim.slashes[0].get("pierce_points", []) as Array).size() == 2, "sheng thrust slash must record pierce_points")
+	_check(vfx_sim.afterimages.size() >= 1, "sheng thrust must spawn forward lunge afterimage")
+	# Hero Dan sweep -> alternating sweep_sign + dan hit impact
+	vfx_sim.face = "dan"
+	vfx_sim.slashes.clear()
+	vfx_sim.hit_impacts.clear()
+	vfx_sim.attack_timer = 0.0
+	var prev_sign: float = vfx_sim.dan_sweep_sign
+	vfx_sim.update_combat(0.016)
+	_check(vfx_sim.dan_sweep_sign == -prev_sign and vfx_sim.slashes.size() >= 1 and vfx_sim.slashes[0].has("sweep_sign"), "dan sleeve sweep must alternate sweep_sign")
+	# Enemy kind-aware AoEs (treant_roots vs shanxiao_slam vs boss_seal) & Boss brush slash
+	vfx_sim.enemies.clear()
+	vfx_sim.boss_aoes.clear()
+	vfx_sim.enemy_bullets.clear()
+	vfx_sim.slashes.clear()
+	var t_idx: int = vfx_sim.spawn_enemy("treant", Vector2(120.0, 0.0))
+	vfx_sim.enemies[t_idx]["cast_timer"] = 0.0
+	var s_idx: int = vfx_sim.spawn_enemy("shanxiao", Vector2(160.0, 0.0))
+	vfx_sim.enemies[s_idx]["aoe_timer"] = 0.0
+	var w_idx: int = vfx_sim.spawn_enemy("wisp_caster", Vector2(200.0, 0.0))
+	vfx_sim.enemies[w_idx]["cast_timer"] = 0.0
+	var b_idx: int = vfx_sim.spawn_enemy("boss_magistrate", Vector2(220.0, 0.0))
+	vfx_sim.enemies[b_idx]["cast_timer"] = 0.0
+	vfx_sim.enemies[b_idx]["aoe_timer"] = 0.0
+	vfx_sim.update_enemies(0.05)
+	var seen_aoe_kinds: Array[String] = []
+	for aoe_item in vfx_sim.boss_aoes:
+		seen_aoe_kinds.append(str(aoe_item.get("kind", "")))
+	_check(seen_aoe_kinds.has("treant_roots"), "treant must emit treant_roots AoE (non-vermilion)")
+	_check(seen_aoe_kinds.has("shanxiao_slam"), "shanxiao must emit shanxiao_slam AoE")
+	_check(seen_aoe_kinds.has("boss_seal"), "boss must emit boss_seal AoE")
+	var seen_bullet_kinds: Array[String] = []
+	for eb_item in vfx_sim.enemy_bullets:
+		seen_bullet_kinds.append(str(eb_item.get("kind", "")))
+	_check(seen_bullet_kinds.has("wisp_orb") and seen_bullet_kinds.has("boss_ink_orb"), "enemy bullets must be tagged wisp_orb / boss_ink_orb")
+	var has_boss_brush: bool = false
+	for sl_item in vfx_sim.slashes:
+		if str(sl_item.get("face", "")) == "boss_brush":
+			has_boss_brush = true
+	_check(has_boss_brush, "boss barrage must emit boss_brush calligraphy sweep")
+	# Body motion curve helper sanity check
+	var bm: Dictionary = InkCombatVfx.compute_attack_body_motion(0.24, 0.36, Vector2.RIGHT, "sheng")
+	var bm_off: Vector2 = bm.get("offset", Vector2.ZERO)
+	_check(bm_off.x > 0.5, "sheng attack body motion must lunge forward during strike phase")
+	vfx_sim.queue_free()
 
 	print("COMBAT_AND_ECOLOGY PASS: %d / %d" % [passed, passed + failed])
 	quit(0 if failed == 0 else 1)

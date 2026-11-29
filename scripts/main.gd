@@ -69,6 +69,10 @@ var day_elite_spawned: bool = false
 var switch_anim_timer: float = 0.0
 var switch_cooldown: float = 0.0
 var player_attack_anim: float = 0.0
+var player_attack_duration: float = 0.48
+var player_attack_style: String = "lantern_fireball"
+var player_attack_dir: Vector2 = Vector2.RIGHT
+var dan_sweep_sign: float = 1.0
 var player_flip_anim: float = 0.0
 var dual_landmarks: Array = InkData.dual_realm_landmarks()
 var funeral_procession: Dictionary = {
@@ -133,6 +137,7 @@ var gems: Array[Dictionary] = []
 var projectiles: Array[Dictionary] = []
 var particles: Array[Dictionary] = []
 var slashes: Array[Dictionary] = []
+var hit_impacts: Array[Dictionary] = []
 var floaters: Array[Dictionary] = []
 var afterimages: Array[Dictionary] = []
 var dying_corpses: Array[Dictionary] = []
@@ -515,6 +520,10 @@ func _reset_run_state() -> void:
 	switch_anim_timer = 0.0
 	switch_cooldown = 0.0
 	player_attack_anim = 0.0
+	player_attack_duration = 0.48
+	player_attack_style = "lantern_fireball"
+	player_attack_dir = Vector2.RIGHT
+	dan_sweep_sign = 1.0
 	player_flip_anim = 0.0
 	dual_landmarks = InkData.dual_realm_landmarks()
 	funeral_procession = {
@@ -568,6 +577,7 @@ func _reset_run_state() -> void:
 	projectiles.clear()
 	particles.clear()
 	slashes.clear()
+	hit_impacts.clear()
 	floaters.clear()
 	afterimages.clear()
 	dying_corpses.clear()
@@ -950,8 +960,15 @@ func spawn_enemy(kind: String, pos: Vector2) -> int:
 		"slow_timer": 0.0,
 		"slow_mult": 1.0,
 		"charge_timer": rng.randf_range(1.8, 3.0),
+		"charge_windup": 0.0,
 		"charge_active": 0.0,
 		"charge_dir": Vector2.ZERO,
+		"pounce_timer": rng.randf_range(1.5, 2.6),
+		"pounce_active": 0.0,
+		"pounce_dir": Vector2.ZERO,
+		"attack_anim": 0.0,
+		"attack_dir": Vector2.RIGHT,
+		"strike_vfx_cd": 0.0,
 		"anim_phase": rng.randf_range(0.0, TAU),
 		"cast_timer": rng.randf_range(1.6, 2.8),
 		"aoe_timer": 3.4,
@@ -1159,8 +1176,17 @@ func _trigger_boss_phase2(boss: Dictionary) -> void:
 		var pick: Dictionary = candidates[rng.randi_range(0, candidates.size() - 1)]
 		rules[rules.size() - 1] = pick
 		_push_alert("判官改章程！重订戒条：%s" % str(pick.title), "The Judge rewrote the rites! New taboo: %s" % str(pick.en_title), 3.6)
-	# Radial 8-orb ink barrage
+	# Radial 8-orb ink barrage + Boss Phase 2 calligraphy brush shockwave
 	var b_pos: Vector2 = boss.pos
+	slashes.append({
+		"pos": b_pos,
+		"radius": 115.0,
+		"angle": 0.0,
+		"cone_rad": TAU,
+		"life": 0.42,
+		"max_life": 0.42,
+		"face": "boss_seal_burst",
+	})
 	for k in range(8):
 		var a := TAU * float(k) / 8.0
 		enemy_bullets.append({
@@ -1169,6 +1195,7 @@ func _trigger_boss_phase2(boss: Dictionary) -> void:
 			"radius": 9.0,
 			"damage": 12.0,
 			"life": 3.4,
+			"kind": "boss_ink_orb",
 			"color": InkData.palette().vermilion_bright,
 		})
 
@@ -1180,6 +1207,14 @@ func damage_player(amount: float) -> void:
 	_add_trauma(0.55)
 	play_sfx("hit")
 	_spawn_ink_burst(player.pos, InkData.palette().vermilion, 8, 1.1)
+	hit_impacts.append({
+		"pos": player.pos,
+		"angle": rng.randf_range(0.0, TAU),
+		"life": 0.24,
+		"max_life": 0.24,
+		"kind": "player_hurt",
+		"scale": 1.15,
+	})
 	if player.hp <= 0.0:
 		if encore_available:
 			encore_available = false
@@ -1221,49 +1256,54 @@ func update_combat(dt: float) -> void:
 	var dmg_mult := float(player.damage_mult)
 	var global_b := float(player.global_damage_bonus)
 	if realm == "mortal":
-		# 提灯少年 · 灯火照魂: 24 dmg / 0.95s / 105px / 120° fan cone / 15% slow for 0.6s
+		# 提灯少年 · 提灯火球: 24 dmg / 0.95s / 240px range / single-target flying fireball / 15% slow for 0.6s
 		attack_timer = float(base.get("lantern_interval", 0.95))
-		var cone_range: float = float(base.get("lantern_range", 105.0)) + float(player.lantern_range_bonus)
-		var half_cone: float = deg_to_rad(float(base.get("lantern_cone_deg", 120.0)) * 0.5)
+		var fire_range: float = float(base.get("lantern_range", 240.0)) + float(player.lantern_range_bonus)
+		var proj_speed: float = float(base.get("lantern_projectile_speed", 440.0))
+		var proj_radius: float = float(base.get("lantern_projectile_radius", 11.0))
 		var slow_mult: float = float(base.get("lantern_slow_mult", 0.85))
 		var slow_sec: float = float(base.get("lantern_slow_sec", 0.60))
-		var nearest_idx: int = find_nearest_enemy(cone_range + 40.0)
+		var nearest_idx: int = find_nearest_enemy(fire_range + 24.0)
 		if nearest_idx >= 0:
 			var p_pos: Vector2 = player.pos
 			var aim_pos: Vector2 = enemies[nearest_idx].pos
 			var aim_dir: Vector2 = (aim_pos - p_pos).normalized()
+			if aim_dir.length_squared() <= 0.001:
+				aim_dir = Vector2(float(player.facing), 0.0)
 			var aim_angle: float = aim_dir.angle()
 			var dmg: float = (float(base.get("lantern_damage", 24.0)) + float(player.lantern_damage_bonus) + global_b) * dmg_mult
-			var hit_indices: Array[int] = []
-			for i in range(enemies.size()):
-				var e_pos: Vector2 = enemies[i].pos
-				var delta_v: Vector2 = e_pos - p_pos
-				var dist: float = delta_v.length()
-				if dist <= cone_range + float(enemies[i].radius):
-					var ang_diff: float = absf(angle_difference(aim_angle, delta_v.angle())) if dist > 0.1 else 0.0
-					if ang_diff <= half_cone:
-						hit_indices.append(i)
-			if not hit_indices.is_empty():
-				player_attack_anim = 0.48
-				slashes.append({
-					"pos": p_pos,
-					"radius": cone_range,
-					"angle": aim_angle,
-					"cone_rad": half_cone * 2.0,
-					"life": 0.28,
-					"max_life": 0.28,
-					"face": "lantern_cone",
-				})
-				var lantern_origin: Vector2 = p_pos + Vector2(20.0 * float(player.facing), -12.0)
-				hit_indices.sort()
-				hit_indices.reverse()
-				for idx in hit_indices:
-					if idx < enemies.size():
-						enemies[idx]["slow_timer"] = maxf(float(enemies[idx].get("slow_timer", 0.0)), slow_sec)
-						enemies[idx]["slow_mult"] = slow_mult
-						projectiles.append({"from": lantern_origin, "to": enemies[idx].pos, "life": 0.20, "max_life": 0.20, "damage": dmg, "target": idx})
-						damage_enemy(idx, dmg)
-				play_sfx("lantern")
+			player_attack_anim = 0.42
+			player_attack_duration = 0.42
+			player_attack_style = "lantern_fireball"
+			player_attack_dir = aim_dir
+			if absf(aim_dir.x) > 0.15:
+				player.facing = signf(aim_dir.x)
+			var lantern_origin: Vector2 = p_pos + Vector2(20.0 * float(player.facing), -14.0)
+			var max_flight: float = clampf((fire_range + 48.0) / maxf(120.0, proj_speed), 0.35, 1.35)
+			slashes.append({
+				"pos": lantern_origin,
+				"radius": 26.0,
+				"angle": aim_angle,
+				"life": 0.22,
+				"max_life": 0.22,
+				"face": "lantern_cast",
+			})
+			projectiles.append({
+				"kind": "lantern_fireball",
+				"pos": lantern_origin,
+				"from": lantern_origin,
+				"to": aim_pos,
+				"vel": aim_dir * proj_speed,
+				"dir": aim_dir,
+				"radius": proj_radius,
+				"damage": dmg,
+				"slow_sec": slow_sec,
+				"slow_mult": slow_mult,
+				"life": max_flight,
+				"max_life": max_flight,
+				"trail": [lantern_origin],
+			})
+			play_sfx("lantern")
 	elif face == "sheng":
 		# 武生 · 净面快剑: 13 dmg / 0.50s / 135px length / 50px width / straight pierce up to 3 enemies
 		attack_timer = maxf(0.18, float(base.get("sheng_interval", 0.50)) + float(player.sheng_interval_bonus))
@@ -1293,13 +1333,40 @@ func update_combat(dt: float) -> void:
 				chosen.append(int(line_hits[k].idx))
 			if not chosen.is_empty():
 				player_attack_anim = 0.36
+				player_attack_duration = 0.36
+				player_attack_style = "sheng"
+				player_attack_dir = dir
+				if absf(dir.x) > 0.15:
+					player.facing = signf(dir.x)
+				var pierce_pts: Array[Vector2] = []
+				for c_idx in chosen:
+					if c_idx >= 0 and c_idx < enemies.size():
+						var ep_s: Vector2 = enemies[c_idx].pos
+						pierce_pts.append(ep_s)
+						hit_impacts.append({
+							"pos": ep_s,
+							"angle": dir_angle,
+							"life": 0.20,
+							"max_life": 0.20,
+							"kind": "sheng",
+							"scale": 1.05,
+						})
+				afterimages.append({
+					"pos": p_pos - dir * 8.0,
+					"realm": realm,
+					"face": face,
+					"facing": player.facing,
+					"life": 0.18,
+					"max_life": 0.18,
+				})
 				slashes.append({
 					"pos": p_pos,
 					"radius": sword_range,
 					"width": half_width * 2.0,
 					"angle": dir_angle,
-					"life": 0.20,
-					"max_life": 0.20,
+					"pierce_points": pierce_pts,
+					"life": 0.24,
+					"max_life": 0.24,
 					"face": "sheng",
 				})
 				chosen.sort()
@@ -1320,14 +1387,19 @@ func update_combat(dt: float) -> void:
 		var aim_angle: float = 0.0 if float(player.facing) >= 0.0 else PI
 		if nearest_idx >= 0:
 			aim_angle = (Vector2(enemies[nearest_idx].pos) - p_pos).angle()
+		dan_sweep_sign = -dan_sweep_sign
 		player_attack_anim = 0.48
+		player_attack_duration = 0.48
+		player_attack_style = "dan"
+		player_attack_dir = Vector2(cos(aim_angle), sin(aim_angle))
 		slashes.append({
 			"pos": p_pos,
 			"radius": dan_r,
 			"angle": aim_angle,
 			"cone_rad": half_arc * 2.0,
-			"life": 0.34,
-			"max_life": 0.34,
+			"sweep_sign": dan_sweep_sign,
+			"life": 0.38,
+			"max_life": 0.38,
 			"face": "dan",
 		})
 		play_sfx("sleeve")
@@ -1337,6 +1409,14 @@ func update_combat(dt: float) -> void:
 			if dist <= dan_r + float(enemies[i].radius):
 				var ang_diff: float = absf(angle_difference(aim_angle, delta_v.angle())) if dist > 0.1 else 0.0
 				if ang_diff <= half_arc:
+					hit_impacts.append({
+						"pos": enemies[i].pos,
+						"angle": delta_v.angle() if dist > 0.1 else aim_angle,
+						"life": 0.24,
+						"max_life": 0.24,
+						"kind": "dan",
+						"scale": 1.05,
+					})
 					damage_enemy(i, dmg, kb_px * 10.0)
 
 func update_enemies(dt: float) -> void:
@@ -1354,9 +1434,12 @@ func update_enemies(dt: float) -> void:
 				if bucket.size() < 8:
 					bucket.append(i)
 	var p_pos: Vector2 = player.pos
+	var pal: Dictionary = InkData.palette()
 	for i in range(count - 1, -1, -1):
 		var enemy := enemies[i]
 		enemy.hit_flash = maxf(0.0, float(enemy.hit_flash) - dt)
+		enemy["attack_anim"] = maxf(0.0, float(enemy.get("attack_anim", 0.0)) - dt)
+		enemy["strike_vfx_cd"] = maxf(0.0, float(enemy.get("strike_vfx_cd", 0.0)) - dt)
 		var st: float = maxf(0.0, float(enemy.get("slow_timer", 0.0)) - dt)
 		enemy["slow_timer"] = st
 		var spd_mult: float = float(enemy.get("slow_mult", 0.85)) if st > 0.0 else 1.0
@@ -1364,6 +1447,7 @@ func update_enemies(dt: float) -> void:
 		var pos: Vector2 = enemy.pos
 		var direction: Vector2 = p_pos - pos
 		var distance: float = direction.length()
+		var dir_norm: Vector2 = direction.normalized() if distance > 0.01 else Vector2.RIGHT
 		var sep := Vector2.ZERO
 		if count > 1:
 			var key := Vector2i(int(floor(pos.x / cell_size)), int(floor(pos.y / cell_size)))
@@ -1382,84 +1466,147 @@ func update_enemies(dt: float) -> void:
 		if kind == "wisp_caster":
 			var move_factor := 1.0 if distance > 220.0 else (-0.35 if distance < 140.0 else 0.1)
 			if distance > 0.01:
-				enemy.pos += (direction.normalized() * eff_speed * move_factor + enemy.knockback + sep) * dt
+				enemy.pos += (dir_norm * eff_speed * move_factor + enemy.knockback + sep) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 			enemy.cast_timer = float(enemy.cast_timer) - dt
 			if float(enemy.cast_timer) <= 0.0 and distance < 460.0:
 				enemy.cast_timer = 2.6
+				enemy["attack_anim"] = 0.42
+				enemy["attack_dir"] = dir_norm
 				enemy_bullets.append({
 					"pos": enemy.pos,
-					"vel": direction.normalized() * 160.0,
+					"vel": dir_norm * 160.0,
 					"radius": 7.0,
 					"damage": 9.0,
 					"life": 3.2,
-					"color": InkData.palette().sage_light,
+					"kind": "wisp_orb",
+					"color": pal.sage_light,
+				})
+				slashes.append({
+					"pos": enemy.pos,
+					"radius": 28.0,
+					"angle": dir_norm.angle(),
+					"life": 0.24,
+					"max_life": 0.24,
+					"face": "ghost_wail",
+					"is_elite": false,
 				})
 		elif kind == "wolf":
-			# Daytime mountain wolf: agile flanking curve
-			if distance > 0.01:
-				var nd: Vector2 = direction.normalized()
-				var flank: Vector2 = Vector2(-nd.y, nd.x) * (0.38 if sin(time_sec * 2.2 + float(enemy.anim_phase)) >= 0.0 else -0.38)
-				var move_dir: Vector2 = (nd + flank * (1.0 if distance > 85.0 else 0.1)).normalized()
-				enemy.pos += (move_dir * eff_speed + enemy.knockback + sep) * dt
+			# Daytime mountain wolf: agile flanking curve + periodic crescent claw pounce
+			var p_act: float = float(enemy.get("pounce_active", 0.0))
+			if p_act > 0.0:
+				enemy["pounce_active"] = p_act - dt
+				var pdir: Vector2 = enemy.get("pounce_dir", dir_norm)
+				enemy.pos += (pdir * eff_speed * 1.85 + enemy.knockback) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
+			else:
+				var p_cd: float = float(enemy.get("pounce_timer", 2.0)) - dt
+				enemy["pounce_timer"] = p_cd
+				if p_cd <= 0.0 and distance > 42.0 and distance < 185.0:
+					enemy["pounce_dir"] = dir_norm
+					enemy["pounce_active"] = 0.30
+					enemy["pounce_timer"] = rng.randf_range(2.2, 3.2)
+					enemy["attack_anim"] = 0.40
+					enemy["attack_dir"] = dir_norm
+					slashes.append({
+						"pos": enemy.pos + dir_norm * 14.0,
+						"radius": 44.0,
+						"angle": dir_norm.angle(),
+						"life": 0.26,
+						"max_life": 0.26,
+						"face": "wolf_claw",
+					})
+				elif distance > 0.01:
+					var flank: Vector2 = Vector2(-dir_norm.y, dir_norm.x) * (0.38 if sin(time_sec * 2.2 + float(enemy.anim_phase)) >= 0.0 else -0.38)
+					var move_dir: Vector2 = (dir_norm + flank * (1.0 if distance > 85.0 else 0.1)).normalized()
+					enemy.pos += (move_dir * eff_speed + enemy.knockback + sep) * dt
+					enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 		elif kind == "boar":
-			# Daytime wild boar: periodic straight-line charge
+			# Daytime wild boar: brief telegraphed rush-lane windup -> high-speed straight-line charge
 			var c_act: float = float(enemy.get("charge_active", 0.0))
+			var c_wu: float = float(enemy.get("charge_windup", 0.0))
 			if c_act > 0.0:
 				enemy["charge_active"] = c_act - dt
-				var cdir: Vector2 = enemy.get("charge_dir", direction.normalized())
+				var cdir: Vector2 = enemy.get("charge_dir", dir_norm)
 				enemy.pos += (cdir * eff_speed * 2.35 + enemy.knockback) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
+				if rng.randf() < 0.35:
+					_spawn_ink_burst(enemy.pos - cdir * 14.0, pal.bone_dark, 1, 0.45)
+			elif c_wu > 0.0:
+				c_wu -= dt
+				enemy["charge_windup"] = maxf(0.0, c_wu)
+				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
+				if c_wu <= 0.0:
+					enemy["charge_active"] = 0.65
+					enemy["attack_anim"] = 0.65
+					_spawn_ink_burst(enemy.pos, pal.bone, 5, 0.75)
 			else:
 				var c_cd: float = float(enemy.get("charge_timer", 2.4)) - dt
 				enemy["charge_timer"] = c_cd
 				if c_cd <= 0.0 and distance > 60.0 and distance < 290.0:
-					enemy["charge_dir"] = direction.normalized()
-					enemy["charge_active"] = 0.65
+					enemy["charge_dir"] = dir_norm
+					enemy["attack_dir"] = dir_norm
+					enemy["charge_windup"] = 0.38
 					enemy["charge_timer"] = 2.7
 				elif distance > 0.01:
-					enemy.pos += (direction.normalized() * eff_speed + enemy.knockback + sep) * dt
+					enemy.pos += (dir_norm * eff_speed + enemy.knockback + sep) * dt
 					enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 		elif kind == "treant":
-			# Daytime forest treant: slow advance + periodic root shockwave
+			# Daytime forest treant: slow advance + periodic thorny sage-root eruption (ZERO vermilion!)
 			if distance > 0.01:
-				enemy.pos += (direction.normalized() * eff_speed + enemy.knockback + sep) * dt
+				enemy.pos += (dir_norm * eff_speed + enemy.knockback + sep) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 			enemy.cast_timer = float(enemy.cast_timer) - dt
 			if float(enemy.cast_timer) <= 0.0 and distance < 210.0:
 				enemy.cast_timer = 3.6
+				enemy["attack_anim"] = 0.48
+				enemy["attack_dir"] = dir_norm
 				boss_aoes.append({
 					"pos": p_pos,
 					"radius": 62.0,
 					"charge": 0.95,
 					"max_charge": 0.95,
 					"damage": 10.0,
+					"kind": "treant_roots",
 				})
 		elif kind == "shanxiao":
-			# Daytime mountain elite Shanxiao: heavy pursuit + leaping ground slam AoE
+			# Daytime mountain elite Shanxiao: heavy pursuit + leaping seismic slam AoE
 			if distance > 0.01:
-				enemy.pos += (direction.normalized() * eff_speed + enemy.knockback + sep * 0.5) * dt
+				enemy.pos += (dir_norm * eff_speed + enemy.knockback + sep * 0.5) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 			enemy.aoe_timer = float(enemy.aoe_timer) - dt
 			if float(enemy.aoe_timer) <= 0.0 and distance < 320.0:
 				enemy.aoe_timer = 3.2
+				enemy["attack_anim"] = 0.52
+				enemy["attack_dir"] = dir_norm
 				boss_aoes.append({
 					"pos": p_pos + Vector2(player.vel) * 0.25,
 					"radius": 78.0,
 					"charge": 1.05,
 					"max_charge": 1.05,
 					"damage": 15.0,
+					"kind": "shanxiao_slam",
 				})
 		elif bool(enemy.get("is_boss", false)):
-			# Paper Judge Boss AI: pursues, casts ink arcs, and drops telegraphed Vermilion Seals
+			# Paper Judge Boss AI: pursues, sweeps Vermilion Brush fan barrages, and drops Vermilion Seals
 			if distance > 0.01:
-				enemy.pos += (direction.normalized() * eff_speed + enemy.knockback) * dt
+				enemy.pos += (dir_norm * eff_speed + enemy.knockback) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 			enemy.cast_timer = float(enemy.cast_timer) - dt
 			if float(enemy.cast_timer) <= 0.0:
 				enemy.cast_timer = 2.0 if boss_phase == 2 else 2.8
+				enemy["attack_anim"] = 0.54
+				enemy["attack_dir"] = dir_norm
 				var base_ang: float = direction.angle()
+				slashes.append({
+					"pos": enemy.pos,
+					"radius": 98.0,
+					"angle": base_ang,
+					"cone_rad": deg_to_rad(155.0),
+					"life": 0.34,
+					"max_life": 0.34,
+					"face": "boss_brush",
+				})
 				var fan := 5 if boss_phase == 2 else 3
 				for k in range(fan):
 					var offset := (float(k) - float(fan - 1) * 0.5) * 0.24
@@ -1470,23 +1617,49 @@ func update_enemies(dt: float) -> void:
 						"radius": 8.5,
 						"damage": 12.0,
 						"life": 3.4,
-						"color": InkData.palette().vermilion_bright,
+						"kind": "boss_ink_orb",
+						"color": pal.vermilion_bright,
 					})
 			enemy.aoe_timer = float(enemy.aoe_timer) - dt
 			if float(enemy.aoe_timer) <= 0.0:
 				enemy.aoe_timer = 3.2 if boss_phase == 2 else 4.5
+				enemy["attack_anim"] = 0.48
+				enemy["attack_dir"] = dir_norm
 				boss_aoes.append({
 					"pos": p_pos + player.vel * 0.35,
 					"radius": 88.0,
 					"charge": 1.15,
 					"max_charge": 1.15,
 					"damage": 18.0,
+					"kind": "boss_seal",
 				})
 		else:
 			if distance > 0.01:
-				enemy.pos += (direction.normalized() * eff_speed + enemy.knockback + sep) * dt
+				enemy.pos += (dir_norm * eff_speed + enemy.knockback + sep) * dt
 				enemy.knockback = enemy.knockback.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * dt))
 		if distance <= float(enemy.radius) + 16.0:
+			if float(enemy.get("strike_vfx_cd", 0.0)) <= 0.0:
+				enemy["strike_vfx_cd"] = 0.55
+				enemy["attack_anim"] = maxf(float(enemy.get("attack_anim", 0.0)), 0.34)
+				enemy["attack_dir"] = dir_norm
+				var strike_face: String = "ghost_wail"
+				if kind == "wolf":
+					strike_face = "wolf_claw"
+				elif kind == "jiangshi" or kind == "elite_jiangshi":
+					strike_face = "jiangshi_claw"
+				elif kind == "punisher":
+					strike_face = "punisher_lash"
+				elif kind == "boss_magistrate":
+					strike_face = "boss_brush"
+				slashes.append({
+					"pos": enemy.pos + dir_norm * 10.0,
+					"radius": float(enemy.radius) + 24.0,
+					"angle": dir_norm.angle(),
+					"life": 0.24,
+					"max_life": 0.24,
+					"face": strike_face,
+					"is_elite": bool(enemy.get("is_elite", false)),
+				})
 			damage_player(float(enemy.damage))
 
 func update_enemy_bullets(dt: float) -> void:
@@ -1503,27 +1676,88 @@ func update_enemy_bullets(dt: float) -> void:
 
 func update_boss_aoes(dt: float) -> void:
 	var p_pos: Vector2 = player.pos
+	var pal: Dictionary = InkData.palette()
 	for i in range(boss_aoes.size() - 1, -1, -1):
 		var aoe := boss_aoes[i]
 		aoe.charge = float(aoe.charge) - dt
 		if float(aoe.charge) <= 0.0:
 			var ap: Vector2 = aoe.pos
 			var ar: float = float(aoe.radius)
-			_spawn_ink_burst(ap, InkData.palette().vermilion, 12, 1.2)
-			_add_trauma(0.32)
+			var aoe_kind: String = str(aoe.get("kind", "boss_seal"))
+			if aoe_kind == "treant_roots":
+				_spawn_ink_burst(ap, pal.sage_light, 10, 1.0)
+				_spawn_ink_burst(ap, pal.sage_dark, 6, 0.75)
+				slashes.append({"pos": ap, "radius": ar, "angle": 0.0, "life": 0.36, "max_life": 0.36, "face": "treant_roots_burst"})
+				_add_trauma(0.22)
+			elif aoe_kind == "shanxiao_slam":
+				_spawn_ink_burst(ap, pal.vermilion, 10, 1.2)
+				_spawn_ink_burst(ap, pal.ink_slate, 8, 1.0)
+				slashes.append({"pos": ap, "radius": ar, "angle": 0.0, "life": 0.38, "max_life": 0.38, "face": "shanxiao_slam_burst"})
+				_add_trauma(0.34)
+			else:
+				_spawn_ink_burst(ap, pal.vermilion, 12, 1.25)
+				_spawn_ink_burst(ap, pal.bone_bright, 6, 0.9)
+				slashes.append({"pos": ap, "radius": ar, "angle": 0.0, "life": 0.40, "max_life": 0.40, "face": "boss_seal_burst"})
+				_add_trauma(0.36)
 			if p_pos.distance_to(ap) <= ar:
 				damage_player(float(aoe.damage))
 			boss_aoes.remove_at(i)
 
 func update_effects(dt: float) -> void:
+	var pal: Dictionary = InkPalette.for_state(realm, face)
 	for i in range(projectiles.size() - 1, -1, -1):
-		projectiles[i].life -= dt
-		if projectiles[i].life <= 0.0:
+		var proj: Dictionary = projectiles[i]
+		proj["life"] = float(proj.get("life", 0.0)) - dt
+		var p_kind: String = str(proj.get("kind", "legacy"))
+		if p_kind == "lantern_fireball":
+			var vel: Vector2 = proj.get("vel", Vector2.ZERO)
+			var cur_pos: Vector2 = Vector2(proj.get("pos", Vector2.ZERO)) + vel * dt
+			proj["pos"] = cur_pos
+			var trail: Array = proj.get("trail", [])
+			trail.append(cur_pos)
+			if trail.size() > 9:
+				trail.remove_at(0)
+			proj["trail"] = trail
+			var hit_idx: int = -1
+			var proj_r: float = float(proj.get("radius", 11.0))
+			for e_idx in range(enemies.size()):
+				var e_pos: Vector2 = enemies[e_idx].pos
+				var e_rad: float = float(enemies[e_idx].get("radius", 18.0))
+				if cur_pos.distance_to(e_pos) <= proj_r + e_rad:
+					hit_idx = e_idx
+					break
+			if hit_idx >= 0:
+				var hit_pos: Vector2 = enemies[hit_idx].pos
+				var slow_sec_v: float = float(proj.get("slow_sec", 0.60))
+				var slow_mult_v: float = float(proj.get("slow_mult", 0.85))
+				enemies[hit_idx]["slow_timer"] = maxf(float(enemies[hit_idx].get("slow_timer", 0.0)), slow_sec_v)
+				enemies[hit_idx]["slow_mult"] = slow_mult_v
+				var p_dir: Vector2 = proj.get("dir", Vector2.RIGHT)
+				hit_impacts.append({
+					"pos": hit_pos,
+					"angle": p_dir.angle(),
+					"life": 0.28,
+					"max_life": 0.28,
+					"kind": "lantern",
+					"scale": 1.25,
+				})
+				_spawn_ink_burst(hit_pos, pal.amber_bright, 6, 0.95)
+				_spawn_ink_burst(hit_pos, pal.bone_bright, 3, 0.7)
+				damage_enemy(hit_idx, float(proj.get("damage", 24.0)))
+				projectiles.remove_at(i)
+				continue
+		if float(proj.get("life", 0.0)) <= 0.0:
+			if p_kind == "lantern_fireball":
+				_spawn_ink_burst(proj.get("pos", Vector2.ZERO), pal.amber, 4, 0.6)
 			projectiles.remove_at(i)
 	for i in range(slashes.size() - 1, -1, -1):
 		slashes[i].life -= dt
 		if slashes[i].life <= 0.0:
 			slashes.remove_at(i)
+	for i in range(hit_impacts.size() - 1, -1, -1):
+		hit_impacts[i].life -= dt
+		if float(hit_impacts[i].life) <= 0.0:
+			hit_impacts.remove_at(i)
 	for i in range(floaters.size() - 1, -1, -1):
 		floaters[i].life -= dt
 		floaters[i].pos.y -= 30.0 * dt
@@ -1897,7 +2131,7 @@ func choose_upgrade(index: int) -> void:
 			player.dan_interval_bonus -= 0.06
 		"lantern_fire":
 			player.lantern_damage_bonus += 5.0
-			player.lantern_range_bonus += 18.0
+			player.lantern_range_bonus += 28.0
 		"mask_freeze":
 			player.flip_blast_bonus += 10.0
 			player.flip_invuln_sec += 0.9

@@ -153,7 +153,9 @@ func register_aseprite_json(key: String, tex: Texture2D, ase_doc: Dictionary, sp
 	var frame_rects: Array = []
 	var frame_durations: Array = []
 	var frame_pivots: Array = []
+	var frame_pivots_y: Array = []
 	var default_pivot_x: float = float(sheet.get("frame_size", 96)) * 0.5
+	var default_pivot_y: float = float(sheet.get("anchor_y", float(sheet.get("frame_size", 96)) - 6.0))
 	for item in frames_raw:
 		if typeof(item) != TYPE_DICTIONARY:
 			continue
@@ -167,6 +169,7 @@ func register_aseprite_json(key: String, tex: Texture2D, ase_doc: Dictionary, sp
 		var dur_ms: float = float(fr_dict.get("duration", 100.0))
 		frame_durations.append(maxf(0.02, dur_ms / 1000.0))
 		frame_pivots.append(float(fr_dict.get("pivot_x", rw * 0.5 if rw > 0.0 else default_pivot_x)))
+		frame_pivots_y.append(float(fr_dict.get("pivot_y", default_pivot_y)))
 
 	var meta: Dictionary = ase_doc.get("meta", {})
 	var tags_raw: Array = meta.get("frameTags", [])
@@ -220,6 +223,7 @@ func register_aseprite_json(key: String, tex: Texture2D, ase_doc: Dictionary, sp
 		sheet["frame_rects"] = frame_rects
 		sheet["frame_durations"] = frame_durations
 		sheet["frame_pivots"] = frame_pivots
+		sheet["frame_pivots_y"] = frame_pivots_y
 		sheet["tags"] = tags_map
 		sheet["hframes"] = frame_rects.size()
 		if tags_map.has("move"):
@@ -333,14 +337,16 @@ func _resolve_tag_name(tags: Dictionary, state: String, dir_name: String = "") -
 
 func get_frame_data(key: String, state: String, anim_time: float, dir_name: String = "") -> Dictionary:
 	if not sheets.has(key):
-		return {"region": Rect2(), "pivot_x": 0.0, "used_dir": false}
+		return {"region": Rect2(), "pivot_x": 0.0, "pivot_y": 0.0, "used_dir": false}
 	var s: Dictionary = sheets[key]
 	var fsize: int = int(s.get("frame_size", 64))
+	var default_py: float = float(s.get("anchor_y", float(fsize) - 6.0))
 	if bool(s.get("has_aseprite_tags", false)):
 		var tags: Dictionary = s.get("tags", {})
 		var frame_rects: Array = s.get("frame_rects", [])
 		var frame_durations: Array = s.get("frame_durations", [])
 		var frame_pivots: Array = s.get("frame_pivots", [])
+		var frame_pivots_y: Array = s.get("frame_pivots_y", [])
 		var resolved: String = _resolve_tag_name(tags, state, dir_name)
 		if resolved != "" and tags.has(resolved) and not frame_rects.is_empty():
 			var td: Dictionary = tags[resolved]
@@ -368,8 +374,9 @@ func get_frame_data(key: String, state: String, anim_time: float, dir_name: Stri
 					break
 			chosen = clampi(chosen, 0, frame_rects.size() - 1)
 			var px: float = float(frame_pivots[chosen]) if chosen < frame_pivots.size() else (float(fsize) * 0.5)
+			var py: float = float(frame_pivots_y[chosen]) if chosen < frame_pivots_y.size() else default_py
 			var used_dir: bool = (dir_name != "" and resolved.contains("_"))
-			return {"region": frame_rects[chosen], "pivot_x": px, "used_dir": used_dir}
+			return {"region": frame_rects[chosen], "pivot_x": px, "pivot_y": py, "used_dir": used_dir}
 
 	var fps: float = float(s.get("fps", 8.0))
 	var idx: int = 0
@@ -384,7 +391,7 @@ func get_frame_data(key: String, state: String, anim_time: float, dir_name: Stri
 			var w_count: int = maxi(1, int(s.get("walk_count", 1)))
 			idx = int(floor(maxf(0.0, anim_time) * fps)) % w_count
 	idx = clampi(idx, 0, int(s.get("hframes", 1)) - 1)
-	return {"region": Rect2(float(idx * fsize), 0.0, float(fsize), float(fsize)), "pivot_x": float(fsize) * 0.5, "used_dir": false}
+	return {"region": Rect2(float(idx * fsize), 0.0, float(fsize), float(fsize)), "pivot_x": float(fsize) * 0.5, "pivot_y": default_py, "used_dir": false}
 
 func get_frame_region(key: String, state: String, anim_time: float, dir_name: String = "") -> Rect2:
 	return get_frame_data(key, state, anim_time, dir_name).get("region", Rect2())

@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "inspired_by": "github.com/patch-gg/pixelfx (MIT Dual-Buffer Color+Light Architecture)",
+  "effects": [
+    {
+      "id": "pixelfx_mortal_fireball",
+      "actor": "player_mortal",
+      "name": "引灯焚火 · 双螺旋火球",
+      "file": "vfx/pixelfx_mortal_fireball.png",
+      "res_path": "res://assets/vfx/pixelfx_mortal_fireball.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "内旋聚焰 + 双螺旋龙尾金焰火球与8瓣莲焰爆裂（零朱砂）"
+    },
+    {
+      "id": "pixelfx_sheng_pierce",
+      "actor": "player_sheng",
+      "name": "游龙惊鸿 · 墨龙三穿",
+      "file": "vfx/pixelfx_sheng_pierce.png",
+      "res_path": "res://assets/vfx/pixelfx_sheng_pierce.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "居合闪芒 + 墨龙穿云枪锋、破空音爆环与X贯星斩（零朱砂）"
+    },
+    {
+      "id": "pixelfx_dan_sleeve",
+      "actor": "player_dan",
+      "name": "水袖惊鸿 · 墨月旋风",
+      "file": "vfx/pixelfx_dan_sleeve.png",
+      "res_path": "res://assets/vfx/pixelfx_dan_sleeve.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "220° 双层 S 形水袖长绫、青玉飞花与双重回风月刃（零朱砂）"
+    },
+    {
+      "id": "pixelfx_wolf_claws",
+      "actor": "wolf",
+      "name": "暗影双噬 · 裂爪",
+      "file": "vfx/pixelfx_wolf_claws.png",
+      "res_path": "res://assets/vfx/pixelfx_wolf_claws.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "上下骨牙咬合与三道错位裂爪及墨滴飞溅（零朱砂）"
+    },
+    {
+      "id": "pixelfx_boar_charge",
+      "actor": "boar",
+      "name": "踏尘蓄角 · 音爆锥",
+      "file": "vfx/pixelfx_boar_charge.png",
+      "res_path": "res://assets/vfx/pixelfx_boar_charge.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "双层破风音爆锥与蹄尘重撞冲击环（零朱砂）"
+    },
+    {
+      "id": "pixelfx_treant_thorns",
+      "actor": "treant",
+      "name": "古木沉根 · 荆棘牢",
+      "file": "vfx/pixelfx_treant_thorns.png",
+      "res_path": "res://assets/vfx/pixelfx_treant_thorns.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "苍藤根须圈与6根内弯荆棘牢笼及青叶风暴（严禁朱砂）"
+    },
+    {
+      "id": "pixelfx_shanxiao_slam",
+      "actor": "shanxiao",
+      "name": "赤瞳裂地 · 地震环",
+      "file": "vfx/pixelfx_shanxiao_slam.png",
+      "res_path": "res://assets/vfx/pixelfx_shanxiao_slam.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": true,
+      "desc": "精英朱砂裂地冲波、放射地缝与飞天玄石"
+    },
+    {
+      "id": "pixelfx_ghost_wisp",
+      "actor": "ghost",
+      "name": "裂魂哭啸 · 双螺旋鬼火",
+      "file": "vfx/pixelfx_ghost_wisp.png",
+      "res_path": "res://assets/vfx/pixelfx_ghost_wisp.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "双波魂啸声环、DNA双螺旋鬼火与幽青塌缩（零朱砂）"
+    },
+    {
+      "id": "pixelfx_jiangshi_claws",
+      "actor": "jiangshi",
+      "name": "镇尸破符 · 刚直双爪",
+      "file": "vfx/pixelfx_jiangshi_claws.png",
+      "res_path": "res://assets/vfx/pixelfx_jiangshi_claws.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "僵跃尘环、飞脱黄符与刚直双骨爪下劈（零朱砂）"
+    },
+    {
+      "id": "pixelfx_boss_seal",
+      "actor": "boss_magistrate",
+      "name": "朱笔勾魂 · 敕令天柱",
+      "file": "vfx/pixelfx_boss_seal.png",
+      "res_path": "res://assets/vfx/pixelfx_boss_seal.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": true,
+      "desc": "Boss 巨幅朱墨挥毫、旋转镇魂符与天落敕令光柱"
+    }
+  ]
+}

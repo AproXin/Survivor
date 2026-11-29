@@ -15,7 +15,7 @@ $GODOT --editor --path .
 ## 目录说明
 
 - 根目录 & `godot-prototype/`（双向同步，均可直接导入 Godot 4.7.2 打开、运行与导出）：
-  - `scripts/`：完整 `main.gd`、`data.gd`、`renderer.gd`、`hud.gd`、`sprite_bank.gd`（支持 8 向 / 4 向多行 Aseprite JSON Tag 与旧 8 帧表双兼容）、`ambient_soundscape.gd`、`gamepad_focus.gd`。
+  - `scripts/`：完整 `main.gd`、`data.gd`、`renderer.gd`、`combat_vfx.gd`（全角色分层水墨攻击动效、受击闪光与蓄力前摇系统）、`hud.gd`、`sprite_bank.gd`（支持 8 向 / 4 向多行 Aseprite JSON Tag 与旧 8 帧表双兼容）、`world_asset_bank.gd`、`ambient_soundscape.gd`、`gamepad_focus.gd`。
   - `assets/sprites/`：全部 21 张严格 45° 俯视精灵表（10 套 8向/4向 Cel-Ink 多动作 PNG/JSON/QA 报告 + 11 张 `<= 16/18` 色锁盘 8 帧表）与 `reference/` 下多向 45° 高清源图。
   - `tools/aseprite/`：`assemble_frames.lua`、支持 2D 多行多向图集的 `qa_check.py` 与一键 `build_pipeline.sh`。
   - `assets/fonts/` & `export_presets.cfg`：完整中英字体、裁剪脚本与 macOS/Windows 导出预设。
