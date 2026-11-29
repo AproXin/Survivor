@@ -1704,7 +1704,7 @@ func update_boss_aoes(dt: float) -> void:
 			boss_aoes.remove_at(i)
 
 func update_effects(dt: float) -> void:
-	var pal: Dictionary = InkPalette.for_state(realm, face)
+	var pal: Dictionary = InkData.palette()
 	for i in range(projectiles.size() - 1, -1, -1):
 		var proj: Dictionary = projectiles[i]
 		proj["life"] = float(proj.get("life", 0.0)) - dt

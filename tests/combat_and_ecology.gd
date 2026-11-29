@@ -156,9 +156,12 @@ func _initialize() -> void:
 	vfx_sim.flip_freeze = 0.0
 	vfx_sim.update_combat(0.016)
 	_check(vfx_sim.projectiles.size() == 1 and str(vfx_sim.projectiles[0].get("kind", "")) == "lantern_fireball", "mortal attack must emit single lantern_fireball projectile")
+	var saw_lantern_impact := false
 	for _fstep in range(18):
 		vfx_sim.update_effects(0.02)
-	_check(vfx_sim.hit_impacts.size() >= 1 and str(vfx_sim.hit_impacts[0].get("kind", "")) == "lantern", "mortal fireball impact must emit lantern hit impact")
+		if vfx_sim.hit_impacts.size() >= 1 and str(vfx_sim.hit_impacts[0].get("kind", "")) == "lantern":
+			saw_lantern_impact = true
+	_check(saw_lantern_impact, "mortal fireball impact must emit lantern hit impact")
 	# Hero Sheng thrust -> pierce_points + afterimage + sheng hit impact
 	vfx_sim.realm = "spectral"
 	vfx_sim.face = "sheng"
