@@ -29,14 +29,14 @@
     {
       "id": "pixelfx_dan_sleeve",
       "actor": "player_dan",
-      "name": "水袖惊鸿 · 墨月旋风",
+      "name": "青莲月斩 · 寒漪水袖阵",
       "file": "vfx/pixelfx_dan_sleeve.png",
       "res_path": "res://assets/vfx/pixelfx_dan_sleeve.png",
       "frame_size": 64,
       "frames": 8,
       "fps": 14,
       "allow_vermilion": false,
-      "desc": "220° 双层 S 形水袖长绫、青玉飞花与双重回风月刃（零朱砂）"
+      "desc": "碧潭旋涡八瓣青莲阵 + 双青玉水袖翻波、寒月大斩弧与三重X月刃斩（参考 pixelfx · 零朱砂）"
     },
     {
       "id": "pixelfx_wolf_claws",
@@ -121,6 +121,66 @@
       "fps": 14,
       "allow_vermilion": true,
       "desc": "Boss 巨幅朱墨挥毫、旋转镇魂符与天落敕令光柱"
+    },
+    {
+      "id": "pixelfx_wisp_tri_orbs",
+      "actor": "wisp_caster",
+      "name": "幽冥三星 · 鬼火灯阵",
+      "file": "vfx/pixelfx_wisp_tri_orbs.png",
+      "res_path": "res://assets/vfx/pixelfx_wisp_tri_orbs.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "碧玉灵珠聚能与三枚追踪幽青鬼火弧弹（零朱砂）"
+    },
+    {
+      "id": "pixelfx_elite_ghost_wail",
+      "actor": "elite_ghost",
+      "name": "血符噬魂 · 怨啸双爪",
+      "file": "vfx/pixelfx_elite_ghost_wail.png",
+      "res_path": "res://assets/vfx/pixelfx_elite_ghost_wail.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": true,
+      "desc": "精英朱砂怨啸声波与交叉撕魂血爪"
+    },
+    {
+      "id": "pixelfx_elite_jiangshi_seal",
+      "actor": "elite_jiangshi",
+      "name": "镇煞朱印 · 铜甲重跃",
+      "file": "vfx/pixelfx_elite_jiangshi_seal.png",
+      "res_path": "res://assets/vfx/pixelfx_elite_jiangshi_seal.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": true,
+      "desc": "三连朱金官符旋飞与铜甲重劈镇煞地环"
+    },
+    {
+      "id": "pixelfx_punisher_chain",
+      "actor": "punisher",
+      "name": "律令断魂 · 勾魂赤链",
+      "file": "vfx/pixelfx_punisher_chain.png",
+      "res_path": "res://assets/vfx/pixelfx_punisher_chain.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": true,
+      "desc": "玄铁勾魂锁链穿刺与赤印锁魂环"
+    },
+    {
+      "id": "pixelfx_stranger_fan",
+      "actor": "white_stranger",
+      "name": "素衣月华 · 墨扇纸蝶",
+      "file": "vfx/pixelfx_stranger_fan.png",
+      "res_path": "res://assets/vfx/pixelfx_stranger_fan.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 14,
+      "allow_vermilion": false,
+      "desc": "双层月白墨扇弦弧与飘舞纸蝶寒星（零朱砂）"
     }
   ]
 }

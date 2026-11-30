@@ -36,7 +36,7 @@ func _initialize() -> void:
 	_check(r_idle.position.x != r_move.position.x, "idle and move tags must map to distinct frames")
 	_check(r_move.position.x != r_atk.position.x, "move and attack tags must map to distinct frames")
 	_check(bank.has_sheet("ghost") and bank.has_tag("ghost", "move_down"), "upgraded 4-dir ghost sheet must expose directional tags")
-	_check(bank.has_sheet("wisp_caster") and not bank.has_tag("wisp_caster", "idle"), "legacy 8-frame wisp_caster sheet must remain compatible")
+	_check(bank.has_sheet("wisp_caster") and bank.has_tag("wisp_caster", "idle"), "upgraded wisp_caster Cel-Ink sheet must expose Aseprite tags")
 
 	# 2. Three-Form Combat Baseline (Mortal 120 deg slow / Sheng 3-pierce / Dan 220 deg knockback)
 	var sim: InkMain = _new_main()

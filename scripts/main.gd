@@ -1160,7 +1160,7 @@ func _trigger_boss_phase2(boss: Dictionary) -> void:
 	boss_phase = 2
 	boss.speed = float(boss.speed) * 1.24
 	_add_trauma(0.75)
-	play_sfx("violation")
+	play_sfx("magistrate_gavel")
 	boss_quote = InkData.BOSS_LINES.phase2
 	boss_quote_timer = 4.6
 	_push_narrative("boss_phase2")
@@ -2235,7 +2235,7 @@ func toggle_face() -> void:
 		switch_anim_timer = float(InkData.player_base().get("switch_anim_sec", 0.60))
 		switch_cooldown = float(InkData.player_base().get("switch_cooldown_sec", 0.75))
 		player_flip_anim = 0.36
-		play_sfx("sleeve" if face == "dan" else "sword")
+		play_sfx("opera_xiaoluo" if face == "dan" else "sword")
 		_spawn_ink_burst(player.pos, InkData.palette().bone_bright, 6, 0.7)
 	else:
 		face = "dan"
@@ -2323,20 +2323,72 @@ func _exit_tree() -> void:
 		player_node.stop()
 	audio_players.clear()
 
+func _load_wav_pcm16(res_path: String) -> AudioStreamWAV:
+	if ResourceLoader.exists(res_path):
+		var loaded = load(res_path)
+		if loaded is AudioStreamWAV:
+			return loaded
+	var target_path := res_path
+	if not FileAccess.file_exists(target_path):
+		target_path = ProjectSettings.globalize_path(res_path)
+	if not FileAccess.file_exists(target_path):
+		return null
+	var f := FileAccess.open(target_path, FileAccess.READ)
+	if f == null:
+		return null
+	var raw := f.get_buffer(f.get_length())
+	if raw.size() < 44 or raw.slice(0, 4).get_string_from_ascii() != "RIFF":
+		return null
+	var channels := raw.decode_u16(22)
+	var sample_rate := raw.decode_u32(24)
+	var bits := raw.decode_u16(34)
+	if bits != 16:
+		return null
+	var offset := 12
+	var pcm := PackedByteArray()
+	while offset + 8 <= raw.size():
+		var chunk_id := raw.slice(offset, offset + 4).get_string_from_ascii()
+		var chunk_size := raw.decode_u32(offset + 4)
+		offset += 8
+		if chunk_id == "data":
+			pcm = raw.slice(offset, mini(raw.size(), offset + chunk_size))
+			break
+		offset += chunk_size
+	if pcm.is_empty():
+		return null
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = sample_rate
+	stream.stereo = (channels == 2)
+	stream.data = pcm
+	return stream
+
 func _setup_audio() -> void:
-	var streams := {
-		"lantern": _make_layered_sfx("lantern"),
-		"sword": _make_layered_sfx("sword"),
-		"sleeve": _make_layered_sfx("sleeve"),
-		"hit": _make_layered_sfx("hit"),
-		"flip": _make_layered_sfx("flip"),
-		"level": _make_layered_sfx("level"),
-		"violation": _make_layered_sfx("violation"),
-		"xp": _make_layered_sfx("xp"),
-	}
-	for sfx_name in streams:
+	var sfx_keys := [
+		"lantern",
+		"sword",
+		"sleeve",
+		"hit",
+		"flip",
+		"level",
+		"violation",
+		"xp",
+		"opera_xiaoluo",
+		"magistrate_gavel",
+		"soul_chain",
+		"oil_refill",
+		"ghost_wail",
+		"jiangshi_stomp",
+		"paper_fan",
+		"night_bell",
+	]
+	for sfx_name in sfx_keys:
+		var wav_path := "res://assets/audio/sfx/sfx_%s.wav" % sfx_name
+		var stream: AudioStreamWAV = _load_wav_pcm16(wav_path)
+		if stream == null:
+			stream = _make_layered_sfx(sfx_name if sfx_name in ["lantern", "sword", "sleeve", "hit", "flip", "level", "violation", "xp"] else "hit")
 		var player_node := AudioStreamPlayer.new()
-		player_node.stream = streams[sfx_name]
+		player_node.stream = stream
 		add_child(player_node)
 		audio_players[sfx_name] = player_node
 

@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "items": [
+    {
+      "id": "ancestral_furnace_anim",
+      "name": "祖火坛 · 圣火脉动",
+      "zone": "渡墨镇核心",
+      "file": "world/animated/ancestral_furnace_anim.png",
+      "res_path": "res://assets/world/animated/ancestral_furnace_anim.png",
+      "frame_w": 192,
+      "frame_h": 192,
+      "frames": 4,
+      "fps": 6,
+      "desc": "4帧无缝循环：祖火坛中心金焰呼吸脉动与5缕上升余烬（零朱砂）"
+    },
+    {
+      "id": "street_lamp_post_anim",
+      "name": "渡墨街灯 · 提灯摇曳",
+      "zone": "渡墨镇街道",
+      "file": "world/animated/street_lamp_post_anim.png",
+      "res_path": "res://assets/world/animated/street_lamp_post_anim.png",
+      "frame_w": 96,
+      "frame_h": 96,
+      "frames": 4,
+      "fps": 6,
+      "desc": "4帧无缝循环：夜风拂动灯笼轻摇与琥珀灯晕柔和呼吸"
+    },
+    {
+      "id": "wild_dark_pond_anim",
+      "name": "暗潭幽水 · 碧波流动",
+      "zone": "荒野湿地",
+      "file": "world/animated/wild_dark_pond_anim.png",
+      "res_path": "res://assets/world/animated/wild_dark_pond_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 5,
+      "desc": "4帧四方连续循环：暗潭碧墨水波平移与冷月反光鳞纹"
+    },
+    {
+      "id": "spectral_styx_water_anim",
+      "name": "冥河阴水 · 冥雾涌流",
+      "zone": "诡界冥河",
+      "file": "world/animated/spectral_styx_water_anim.png",
+      "res_path": "res://assets/world/animated/spectral_styx_water_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 5,
+      "desc": "4帧四方连续循环：诡界冥河惨白阴流与幽青浮沫涌动"
+    },
+    {
+      "id": "ghost_market_stall_anim",
+      "name": "鬼市摊铺 · 纸幡幽灯",
+      "zone": "诡界鬼市",
+      "file": "world/animated/ghost_market_stall_anim.png",
+      "res_path": "res://assets/world/animated/ghost_market_stall_anim.png",
+      "frame_w": 160,
+      "frame_h": 160,
+      "frames": 4,
+      "fps": 6,
+      "desc": "4帧无缝循环：鬼市檐幡随阴风摆动与两侧幽青纸灯明灭"
+    },
+    {
+      "id": "bamboo_grove_anim",
+      "name": "幽篁竹林 · 夜风拂叶",
+      "zone": "荒野竹径",
+      "file": "world/animated/bamboo_grove_anim.png",
+      "res_path": "res://assets/world/animated/bamboo_grove_anim.png",
+      "frame_w": 144,
+      "frame_h": 144,
+      "frames": 4,
+      "fps": 5,
+      "desc": "4帧无缝循环：竹梢随风轻摆（竹根稳固不漂移）与青叶飘落"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "inspired_by": "github.com/patch-gg/pixelfx (MIT Dual-Buffer Color+Light Architecture)",
+  "effects": [
+    {
+      "id": "sys_flip_yang_sheng",
+      "actor": "flip_yang_sheng",
+      "name": "阳面翻面 · 太极墨闪",
+      "file": "vfx/sys_flip_yang_sheng.png",
+      "res_path": "res://assets/vfx/sys_flip_yang_sheng.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": false,
+      "desc": "黑白太极双弧对旋与银白拔剑十字闪芒（零朱砂）"
+    },
+    {
+      "id": "sys_flip_yin_dan",
+      "actor": "flip_yin_dan",
+      "name": "阴面翻面 · 青莲月旋",
+      "file": "vfx/sys_flip_yin_dan.png",
+      "res_path": "res://assets/vfx/sys_flip_yin_dan.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": false,
+      "desc": "碧玉水镜青莲旋阵与飘飞月华花瓣（零朱砂）"
+    },
+    {
+      "id": "sys_realm_shift",
+      "actor": "realm_shift",
+      "name": "双界切换 · 水墨翻卷",
+      "file": "vfx/sys_realm_shift.png",
+      "res_path": "res://assets/vfx/sys_realm_shift.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": false,
+      "desc": "斜向墨浪卷轴与幽青界缝纸灰飘落（零朱砂）"
+    },
+    {
+      "id": "sys_lantern_refill",
+      "actor": "lantern_refill",
+      "name": "添油续火 · 祖火庇护",
+      "file": "vfx/sys_lantern_refill.png",
+      "res_path": "res://assets/vfx/sys_lantern_refill.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": false,
+      "desc": "三螺旋升腾琥珀暖焰与同心祖火结界（零朱砂）"
+    },
+    {
+      "id": "sys_taboo_warning",
+      "actor": "taboo_warning",
+      "name": "禁忌触犯 · 判官赤印",
+      "file": "vfx/sys_taboo_warning.png",
+      "res_path": "res://assets/vfx/sys_taboo_warning.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": true,
+      "desc": "八角朱砂敕令禁印高频脉动与四角锁魂赤纹"
+    },
+    {
+      "id": "sys_levelup_pickup",
+      "actor": "levelup_pickup",
+      "name": "渡魂升阶 · 聚灵光柱",
+      "file": "vfx/sys_levelup_pickup.png",
+      "res_path": "res://assets/vfx/sys_levelup_pickup.png",
+      "frame_size": 64,
+      "frames": 8,
+      "fps": 12,
+      "allow_vermilion": false,
+      "desc": "四方魂玉聚拢与双螺旋青金通天升阶光柱（零朱砂）"
+    }
+  ]
+}

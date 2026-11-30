@@ -35,9 +35,52 @@ var upgrade_buttons: Array[Button] = []
 var meta_buttons: Array[Button] = []
 var oil_buttons: Array[Button] = []
 var charm_buttons: Array[Button] = []
+var ui_textures: Dictionary = {}
+
+func _load_ui_assets() -> void:
+	var manifest_path: String = "res://assets/ui/ui_manifest.json"
+	if not FileAccess.file_exists(manifest_path):
+		manifest_path = ProjectSettings.globalize_path(manifest_path)
+	if not FileAccess.file_exists(manifest_path):
+		return
+	var f: FileAccess = FileAccess.open(manifest_path, FileAccess.READ)
+	if f == null:
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	var doc: Dictionary = parsed
+	var all_entries: Array = []
+	all_entries.append_array(doc.get("portraits", []))
+	all_entries.append_array(doc.get("hud_slices", []))
+	for raw in all_entries:
+		if typeof(raw) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = raw
+		var uid: String = str(entry.get("id", ""))
+		var rpath: String = str(entry.get("res_path", ""))
+		if uid == "" or rpath == "":
+			continue
+		if ResourceLoader.exists(rpath):
+			var loaded: Resource = load(rpath)
+			if loaded is Texture2D:
+				ui_textures[uid] = loaded
+				continue
+		var apath: String = ProjectSettings.globalize_path(rpath)
+		if FileAccess.file_exists(apath):
+			var img: Image = Image.new()
+			if img.load(apath) == OK:
+				ui_textures[uid] = ImageTexture.create_from_image(img)
+
+func _get_ui_tex(id: String) -> Texture2D:
+	var t: Variant = ui_textures.get(id, null)
+	if t is Texture2D:
+		return t
+	return null
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_load_ui_assets()
 	title_font = _font_or_fallback("res://assets/fonts/MaShanZheng-Regular.ttf")
 	body_font = _font_or_fallback("res://assets/fonts/NotoSerifSC[wght].ttf")
 	display_font = _font_or_fallback("res://assets/fonts/Cinzel[wght].ttf")
@@ -675,14 +718,20 @@ func _draw_game_hud() -> void:
 	var is_mortal := str(current_snapshot.get("realm", "mortal")) == "mortal"
 	var face_str := str(current_snapshot.get("face", "sheng"))
 
-	_draw_parchment_panel(Rect2(26, 26, 244, 152), palette)
-	draw_string(mono_font, Vector2(42, 52), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
-	draw_string(mono_font, Vector2(168, 52), "%d/%d" % [int(hp), int(max_hp)], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, palette.vermilion if hp / max_hp < 0.3 else palette.ink_night)
-	_bar(Rect2(42, 61, 212, 11), hp / max_hp, palette.vermilion if hp / max_hp < 0.3 else palette.amber)
-	draw_string(body_font, Vector2(42, 95), _tr("灯油", "OIL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
+	var portrait_id: String = "portrait_mortal" if is_mortal else ("portrait_sheng" if face_str == "sheng" else "portrait_dan")
+	var portrait_tex: Texture2D = _get_ui_tex(portrait_id)
+	var panel_w: float = 312.0 if portrait_tex != null else 244.0
+	var bar_x: float = 110.0 if portrait_tex != null else 42.0
+	_draw_parchment_panel(Rect2(26, 26, panel_w, 152), palette)
+	if portrait_tex != null:
+		draw_texture_rect(portrait_tex, Rect2(38, 42, 64, 64), false, Color.WHITE)
+	draw_string(mono_font, Vector2(bar_x, 52), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
+	draw_string(mono_font, Vector2(bar_x + 126.0, 52), "%d/%d" % [int(hp), int(max_hp)], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, palette.vermilion if hp / max_hp < 0.3 else palette.ink_night)
+	_bar(Rect2(bar_x, 61, 212, 11), hp / max_hp, palette.vermilion if hp / max_hp < 0.3 else palette.amber)
+	draw_string(body_font, Vector2(bar_x, 95), _tr("灯油", "OIL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
 	var fuel_col: Color = palette.vermilion if fuel < 25.0 else palette.amber_dark
-	draw_string(mono_font, Vector2(204, 95), "%d%%" % int(fuel), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
-	_bar(Rect2(42, 104, 212, 8), fuel / 100.0, fuel_col)
+	draw_string(mono_font, Vector2(bar_x + 162.0, 95), "%d%%" % int(fuel), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.ink_night)
+	_bar(Rect2(bar_x, 104, 212, 8), fuel / 100.0, fuel_col)
 	draw_string(mono_font, Vector2(42, 138), "LV %d" % int(current_snapshot.get("level", 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, palette.ink_night)
 	draw_string(mono_font, Vector2(130, 138), "TIME " + format_time(float(current_snapshot.get("time", 0.0))), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, palette.ink_night)
 	var realm_text := _tr("人间 · 提灯", "Mortal · Lamp") if is_mortal else (_tr("诡界 · 生剑", "Spirit · Sheng") if face_str == "sheng" else _tr("诡界 · 旦袖", "Spirit · Dan"))
@@ -717,6 +766,16 @@ func _draw_game_hud() -> void:
 			draw_line(Vector2(rule_x, 51), Vector2(rule_x + tw, 51), palette.vermilion, 1.8)
 		rule_x += tw
 
+	var any_taboo_broken: bool = false
+	for r_chk in rules:
+		if typeof(r_chk) == TYPE_DICTIONARY and (bool(r_chk.get("broken", false)) or float(r_chk.get("progress", 0.0)) > 0.15):
+			any_taboo_broken = true
+			break
+	var seal_tex: Texture2D = _get_ui_tex("hud_taboo_seal")
+	if seal_tex != null:
+		var seal_alpha: float = (0.78 + 0.22 * sin(ui_time * 9.0)) if any_taboo_broken else 0.42
+		draw_texture_rect(seal_tex, Rect2(1058, 22, 54, 54), false, Color(1.0, 1.0, 1.0, seal_alpha))
+
 	# Dynamic Double-Layer Obsession Cue (执念微语) & Top Alerts / Boss Bar
 	var y_cursor := 82.0
 	var boss: Dictionary = current_snapshot.get("boss", {})
@@ -727,10 +786,16 @@ func _draw_game_hud() -> void:
 		var bar_r := Rect2(440, y_cursor, 560, 44)
 		draw_rect(bar_r, Color(palette.ink_deep, 0.90))
 		draw_rect(bar_r, palette.vermilion, false, 2.0)
+		var boss_portrait: Texture2D = _get_ui_tex("portrait_magistrate")
+		if boss_portrait != null:
+			draw_texture_rect(boss_portrait, Rect2(388, y_cursor - 2.0, 46, 46), false, Color.WHITE)
 		var b_label := _tr("纸扎判官  ·  " + ("二相 · 换规矩" if b_phase >= 2 else "一相 · 点幽冥"), "Paper Judge  ·  Phase %d" % b_phase)
 		draw_string(body_font, Vector2(456, y_cursor + 20), b_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, palette.bone_bright)
 		draw_string(mono_font, Vector2(912, y_cursor + 20), "%d/%d" % [int(b_hp), int(b_max)], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, palette.vermilion_bright)
 		_bar(Rect2(456, y_cursor + 27, 528, 10), b_hp / b_max, palette.vermilion_bright)
+		var boss_frame_tex: Texture2D = _get_ui_tex("hud_boss_bar")
+		if boss_frame_tex != null:
+			draw_texture_rect(boss_frame_tex, Rect2(440, y_cursor + 18.0, 560, 26), false, Color(1.0, 1.0, 1.0, 0.85))
 		y_cursor += 50.0
 	var alert_str := str(current_snapshot.get("alert", ""))
 	var alert_a := float(current_snapshot.get("alert_alpha", 0.0))
@@ -771,6 +836,9 @@ func _draw_game_hud() -> void:
 		var q_label := _tr("[Q] 切旦", "[Q] Dan") if (is_mortal or face_str == "sheng") else _tr("[Q] 切生", "[Q] Sheng")
 		draw_rect(Rect2(784, 837, 78, 26), Color(palette.ink_slate, 0.92))
 		draw_string(body_font, Vector2(794, 855), q_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, palette.bone)
+		var compass_tex: Texture2D = _get_ui_tex("hud_yinyang_compass")
+		if compass_tex != null:
+			draw_texture_rect(compass_tex, Rect2(506, 822, 52, 52), false, Color(1.0, 1.0, 1.0, 0.95 if not is_mortal else 0.72))
 
 		# Corner Micro-Narrative Subtitle (Doc 37 Section V: bottom-right, 18px #B9B09A, 0.3/4.0/0.4s)
 		var sub := str(current_snapshot.get("subtitle", ""))

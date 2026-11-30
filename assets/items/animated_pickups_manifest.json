@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "items": [
+    {
+      "id": "xp_gem_small_anim",
+      "source_id": "xp_gem_small",
+      "name": "墨魄碎晶（浮光循环）",
+      "file": "items/animated/xp_gem_small_anim.png",
+      "res_path": "res://assets/items/animated/xp_gem_small_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 7,
+      "allow_vermilion": false,
+      "desc": "击杀普通敌人掉落的基础墨魄碎晶，4 帧幽青微光悬浮呼吸与星芒闪烁（零朱砂）"
+    },
+    {
+      "id": "xp_gem_large_anim",
+      "source_id": "xp_gem_large",
+      "name": "凝墨大魄（聚灵晶簇）",
+      "file": "items/animated/xp_gem_large_anim.png",
+      "res_path": "res://assets/items/animated/xp_gem_large_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 8,
+      "allow_vermilion": false,
+      "desc": "精英与 Boss 掉落的高纯度聚合墨魄，4 帧双星旋光与苍玉地环脉动（零朱砂）"
+    },
+    {
+      "id": "oil_drop_vial_anim",
+      "source_id": "oil_drop_vial",
+      "name": "灯油滴瓶（暖光涟漪）",
+      "file": "items/animated/oil_drop_vial_anim.png",
+      "res_path": "res://assets/items/animated/oil_drop_vial_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 7,
+      "allow_vermilion": false,
+      "desc": "战场续火关键掉落，4 帧琥珀暖金地环与提灯星辉浮光（零朱砂）"
+    },
+    {
+      "id": "magistrate_chest_anim",
+      "source_id": "magistrate_chest",
+      "name": "判官朱印匣（敕令金朱）",
+      "file": "items/animated/magistrate_chest_anim.png",
+      "res_path": "res://assets/items/animated/magistrate_chest_anim.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 4,
+      "fps": 7,
+      "allow_vermilion": true,
+      "desc": "击破纸扎判官后显现的封印宝箱，4 帧朱金敕令光圈脉动与封印星芒（Boss 掉落）"
+    }
+  ]
+}

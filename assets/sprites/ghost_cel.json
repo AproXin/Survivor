@@ -20,9 +20,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.34,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_s_02.png",
@@ -44,9 +44,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.34,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "idle_s_03.png",
@@ -68,9 +68,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 31.7,
+      "pivot_x": 32.28,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_s_04.png",
@@ -92,9 +92,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.35,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_s_01.png",
@@ -116,9 +116,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.34,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_s_02.png",
@@ -140,9 +140,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.54,
       "duration": 85.5,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_s_03.png",
@@ -164,9 +164,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.86,
       "duration": 85.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_s_04.png",
@@ -188,9 +188,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.62,
       "duration": 82.0,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_s_05.png",
@@ -212,9 +212,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.39,
       "duration": 78.5,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_s_06.png",
@@ -236,9 +236,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.62,
       "duration": 78.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_s_01.png",
@@ -260,9 +260,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.32,
       "duration": 92.0,
-      "pivot_y": 60.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_s_02.png",
@@ -284,9 +284,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.33,
       "duration": 68.0,
-      "pivot_y": 60.0
+      "pivot_y": 57.0
     },
     {
       "filename": "attack_s_03.png",
@@ -308,9 +308,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.36,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 58.0
     },
     {
       "filename": "attack_s_04.png",
@@ -332,9 +332,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.35,
       "duration": 98.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "hit_s_01.png",
@@ -356,9 +356,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.36,
       "duration": 78.0,
-      "pivot_y": 58.0
+      "pivot_y": 60.0
     },
     {
       "filename": "hit_s_02.png",
@@ -380,9 +380,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.34,
       "duration": 112.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "death_s_01.png",
@@ -404,7 +404,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 37.31,
       "duration": 115.0,
       "pivot_y": 62.0
     },
@@ -428,7 +428,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 40.34,
       "duration": 135.0,
       "pivot_y": 62.0
     },
@@ -452,9 +452,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.59,
       "duration": 185.0,
-      "pivot_y": 62.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_e_01.png",
@@ -476,9 +476,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.74,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_e_02.png",
@@ -500,9 +500,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.77,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "idle_e_03.png",
@@ -524,9 +524,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.77,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_e_04.png",
@@ -548,9 +548,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.76,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_e_01.png",
@@ -572,9 +572,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.74,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_e_02.png",
@@ -596,9 +596,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.7,
+      "pivot_x": 32.04,
       "duration": 85.5,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_e_03.png",
@@ -620,9 +620,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.84,
       "duration": 85.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_e_04.png",
@@ -644,9 +644,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.41,
       "duration": 82.0,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_e_05.png",
@@ -668,9 +668,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 32.93,
       "duration": 78.5,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_e_06.png",
@@ -692,9 +692,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.7,
+      "pivot_x": 32.09,
       "duration": 78.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_e_01.png",
@@ -716,9 +716,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 27.96,
       "duration": 92.0,
-      "pivot_y": 60.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_e_02.png",
@@ -740,9 +740,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 39.13,
       "duration": 68.0,
-      "pivot_y": 60.0
+      "pivot_y": 57.0
     },
     {
       "filename": "attack_e_03.png",
@@ -764,9 +764,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 38.75,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 58.0
     },
     {
       "filename": "attack_e_04.png",
@@ -788,9 +788,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 33.0,
+      "pivot_x": 34.13,
       "duration": 98.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "hit_e_01.png",
@@ -812,7 +812,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 30.92,
       "duration": 78.0,
       "pivot_y": 60.0
     },
@@ -836,9 +836,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 31.95,
       "duration": 112.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "death_e_01.png",
@@ -860,7 +860,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 28.01,
       "duration": 115.0,
       "pivot_y": 62.0
     },
@@ -884,7 +884,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 25.2,
       "duration": 135.0,
       "pivot_y": 62.0
     },
@@ -908,9 +908,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.59,
       "duration": 185.0,
-      "pivot_y": 62.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_n_01.png",
@@ -932,9 +932,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.69,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_n_02.png",
@@ -956,9 +956,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.73,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "idle_n_03.png",
@@ -980,9 +980,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.71,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_n_04.png",
@@ -1004,9 +1004,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.72,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_n_01.png",
@@ -1028,9 +1028,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.69,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_n_02.png",
@@ -1052,9 +1052,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.43,
       "duration": 85.5,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_n_03.png",
@@ -1076,9 +1076,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.86,
       "duration": 85.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_n_04.png",
@@ -1100,9 +1100,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 33.15,
       "duration": 82.0,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_n_05.png",
@@ -1124,9 +1124,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.61,
       "duration": 78.5,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_n_06.png",
@@ -1148,9 +1148,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 33.33,
       "duration": 78.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_n_01.png",
@@ -1172,9 +1172,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.68,
       "duration": 92.0,
-      "pivot_y": 60.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_n_02.png",
@@ -1196,9 +1196,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.61,
       "duration": 68.0,
-      "pivot_y": 60.0
+      "pivot_y": 57.0
     },
     {
       "filename": "attack_n_03.png",
@@ -1220,9 +1220,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.61,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 58.0
     },
     {
       "filename": "attack_n_04.png",
@@ -1244,9 +1244,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.69,
       "duration": 98.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "hit_n_01.png",
@@ -1268,9 +1268,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.69,
       "duration": 78.0,
-      "pivot_y": 57.0
+      "pivot_y": 62.0
     },
     {
       "filename": "hit_n_02.png",
@@ -1292,9 +1292,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.68,
       "duration": 112.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "death_n_01.png",
@@ -1316,7 +1316,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 37.65,
       "duration": 115.0,
       "pivot_y": 62.0
     },
@@ -1340,7 +1340,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 40.62,
       "duration": 135.0,
       "pivot_y": 62.0
     },
@@ -1364,9 +1364,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.59,
       "duration": 185.0,
-      "pivot_y": 62.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_w_01.png",
@@ -1388,9 +1388,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.26,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_w_02.png",
@@ -1412,9 +1412,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.23,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "idle_w_03.png",
@@ -1436,9 +1436,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.23,
       "duration": 160.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "idle_w_04.png",
@@ -1460,9 +1460,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.24,
       "duration": 160.0,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_w_01.png",
@@ -1484,9 +1484,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.26,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_w_02.png",
@@ -1508,9 +1508,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.3,
+      "pivot_x": 31.96,
       "duration": 85.5,
-      "pivot_y": 59.0
+      "pivot_y": 60.0
     },
     {
       "filename": "move_w_03.png",
@@ -1532,9 +1532,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.16,
       "duration": 85.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_w_04.png",
@@ -1556,9 +1556,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.59,
       "duration": 82.0,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "move_w_05.png",
@@ -1580,9 +1580,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 31.07,
       "duration": 78.5,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "move_w_06.png",
@@ -1604,9 +1604,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.3,
+      "pivot_x": 31.91,
       "duration": 78.5,
-      "pivot_y": 58.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_w_01.png",
@@ -1628,9 +1628,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 36.04,
       "duration": 92.0,
-      "pivot_y": 60.0
+      "pivot_y": 59.0
     },
     {
       "filename": "attack_w_02.png",
@@ -1652,9 +1652,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 24.87,
       "duration": 68.0,
-      "pivot_y": 60.0
+      "pivot_y": 57.0
     },
     {
       "filename": "attack_w_03.png",
@@ -1676,9 +1676,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 25.25,
       "duration": 82.0,
-      "pivot_y": 60.0
+      "pivot_y": 58.0
     },
     {
       "filename": "attack_w_04.png",
@@ -1700,9 +1700,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 30.0,
+      "pivot_x": 29.87,
       "duration": 98.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "hit_w_01.png",
@@ -1724,7 +1724,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 33.08,
       "duration": 78.0,
       "pivot_y": 60.0
     },
@@ -1748,9 +1748,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 32.05,
       "duration": 112.0,
-      "pivot_y": 60.0
+      "pivot_y": 61.0
     },
     {
       "filename": "death_w_01.png",
@@ -1772,7 +1772,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 35.99,
       "duration": 115.0,
       "pivot_y": 62.0
     },
@@ -1796,7 +1796,7 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 38.8,
       "duration": 135.0,
       "pivot_y": 62.0
     },
@@ -1820,9 +1820,9 @@
         "w": 64,
         "h": 64
       },
-      "pivot_x": 32.0,
+      "pivot_x": 31.41,
       "duration": 185.0,
-      "pivot_y": 62.0
+      "pivot_y": 61.0
     }
   ],
   "meta": {

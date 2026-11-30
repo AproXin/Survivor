@@ -171,6 +171,17 @@ func _draw_world_tex_anchored(tex: Texture2D, foot_pos: Vector2, draw_w: float, 
 	var dst := Rect2(foot_pos.x - draw_w * 0.5, foot_pos.y - draw_h + 12.0, draw_w, draw_h)
 	draw_texture_rect(tex, dst, false, tint)
 
+func _draw_strip_anchored(frame_data: Dictionary, foot_pos: Vector2, draw_w: float, draw_h: float, tint: Color = Color.WHITE) -> bool:
+	if frame_data.is_empty():
+		return false
+	var tex: Variant = frame_data.get("texture", null)
+	var region: Variant = frame_data.get("region", Rect2())
+	if not (tex is Texture2D) or not (region is Rect2):
+		return false
+	var dst := Rect2(foot_pos.x - draw_w * 0.5, foot_pos.y - draw_h + 12.0, draw_w, draw_h)
+	draw_texture_rect_region(tex, dst, region, tint)
+	return true
+
 func _draw_town(palette: Dictionary, viewport_size: Vector2) -> void:
 	var cam_pos: Vector2 = sim.camera
 	draw_set_transform(viewport_size * 0.5 - cam_pos)
@@ -277,16 +288,23 @@ func _draw_town_building(bdef: Dictionary, pos: Vector2, palette: Dictionary) ->
 	else:
 		_draw_soft_glow(pos + Vector2(0.0, -28.0), 132.0, Color(palette.amber, 0.22 if is_near else 0.14))
 
-	var tex: Texture2D = world_bank.get_building(bid) if world_bank != null else null
-	if tex != null:
-		draw_circle(pos + Vector2(0.0, 12.0), bw * 0.34, Color(palette.ink_deep, 0.36))
-		_draw_world_tex_anchored(tex, pos + Vector2(0.0, 24.0), bw, bh, Color.WHITE)
-	else:
-		if bid == "ancestral_furnace":
-			_draw_ancestral_furnace(pos, palette)
+	var anim_drawn: bool = false
+	if world_bank != null and bid == "ancestral_furnace":
+		var furnace_frame: Dictionary = world_bank.get_animated_world_frame("ancestral_furnace_anim", visual_time)
+		if not furnace_frame.is_empty():
+			draw_circle(pos + Vector2(0.0, 12.0), bw * 0.34, Color(palette.ink_deep, 0.36))
+			anim_drawn = _draw_strip_anchored(furnace_frame, pos + Vector2(0.0, 24.0), bw, bh, Color.WHITE)
+	if not anim_drawn:
+		var tex: Texture2D = world_bank.get_building(bid) if world_bank != null else null
+		if tex != null:
+			draw_circle(pos + Vector2(0.0, 12.0), bw * 0.34, Color(palette.ink_deep, 0.36))
+			_draw_world_tex_anchored(tex, pos + Vector2(0.0, 24.0), bw, bh, Color.WHITE)
 		else:
-			draw_rect(Rect2(pos + Vector2(-74.0, -64.0), Vector2(148.0, 84.0)), palette.grey_dark)
-			draw_colored_polygon(PackedVector2Array([pos + Vector2(-88, -62), pos + Vector2(0, -104), pos + Vector2(88, -62)]), palette.ink_deep)
+			if bid == "ancestral_furnace":
+				_draw_ancestral_furnace(pos, palette)
+			else:
+				draw_rect(Rect2(pos + Vector2(-74.0, -64.0), Vector2(148.0, 84.0)), palette.grey_dark)
+				draw_colored_polygon(PackedVector2Array([pos + Vector2(-88, -62), pos + Vector2(0, -104), pos + Vector2(88, -62)]), palette.ink_deep)
 	# Crisp floating label nameplate
 	var tw: float = body_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var lbl_y: float = pos.y + (44.0 if bid == "ancestral_furnace" else (-bh + 36.0))
@@ -304,6 +322,13 @@ func _draw_town_prop(prop_d: Dictionary, pos: Vector2, palette: Dictionary) -> v
 	var is_spot_near: bool = (pid == "ancient_well" and sim.town_nearby == "ancient_well") or (pid == "notice_board" and sim.town_nearby == "notice_board")
 	if is_spot_near:
 		draw_arc(pos + Vector2(0.0, 6.0), 46.0, 0.0, TAU, 32, Color(palette.amber_bright, 0.62), 2.0, true)
+	if world_bank != null and (pid == "courtyard_lantern" or pid == "street_lamp_post"):
+		var lamp_frame: Dictionary = world_bank.get_animated_world_frame("street_lamp_post_anim", visual_time + pos.x * 0.02)
+		if not lamp_frame.is_empty():
+			var lamp_sz: float = 92.0 * sc
+			draw_circle(pos + Vector2(0.0, 6.0), lamp_sz * 0.28, Color(palette.ink_deep, 0.34))
+			_draw_strip_anchored(lamp_frame, pos + Vector2(0.0, 8.0), lamp_sz, lamp_sz, Color.WHITE)
+			return
 	if tex != null:
 		var base_sz: float = 128.0 if (pid == "ancient_locust_tree" or pid == "spirit_screen") else 92.0
 		var draw_sz: float = base_sz * sc
@@ -587,6 +612,18 @@ func _draw_gems(palette: Dictionary, cam_pos: Vector2, vs: Vector2) -> void:
 		var pulse := 1.0 + sin(visual_time * 5.2 + pos.x * 0.1) * 0.10
 		draw_circle(pos, 13.0 * pulse, Color(palette.xp_mid, 0.16))
 		var g_val: float = float(gem.get("value", 2.0))
+		if world_bank != null:
+			var anim_id: String = "xp_gem_large_anim" if g_val >= 8.0 else "xp_gem_small_anim"
+			var gem_frame: Dictionary = world_bank.get_animated_pickup_frame(anim_id, visual_time + pos.x * 0.03)
+			if not gem_frame.is_empty():
+				var anim_sz: float = 34.0 if g_val >= 8.0 else 28.0
+				draw_texture_rect_region(
+					gem_frame["texture"],
+					Rect2(pos - Vector2(anim_sz * 0.5, anim_sz * 0.5), Vector2(anim_sz, anim_sz)),
+					gem_frame["region"],
+					Color.WHITE
+				)
+				continue
 		var tex: Texture2D = large_tex if (g_val >= 8.0 and large_tex != null) else small_tex
 		if tex != null:
 			var sz: float = (26.0 if g_val >= 8.0 else 20.0) * pulse
@@ -665,11 +702,20 @@ func _draw_prop(prop: Dictionary, palette: Dictionary) -> void:
 				_draw_world_tex_anchored(g_tex, pos + Vector2(0.0, 14.0), 84.0 * scale_value, 84.0 * scale_value)
 				return
 		elif kind == "bamboo":
+			var b_anim: Dictionary = world_bank.get_animated_world_frame("bamboo_grove_anim", visual_time + float(prop.get("phase", 0.0)))
+			if not b_anim.is_empty():
+				_draw_strip_anchored(b_anim, pos + Vector2(0.0, 14.0), 108.0 * scale_value, 108.0 * scale_value)
+				return
 			var b_tex: Texture2D = world_bank.get_landmark("bamboo_grove")
 			if b_tex != null:
 				_draw_world_tex_anchored(b_tex, pos + Vector2(0.0, 14.0), 108.0 * scale_value, 108.0 * scale_value)
 				return
 		elif kind == "stone_lantern":
+			var l_anim: Dictionary = world_bank.get_animated_world_frame("street_lamp_post_anim", visual_time + float(prop.get("phase", 0.0)))
+			if not l_anim.is_empty():
+				_draw_soft_glow(pos + Vector2(0.0, -28.0) * scale_value, 42.0 * scale_value, Color(palette.sage_light, 0.22))
+				_draw_strip_anchored(l_anim, pos + Vector2(0.0, 10.0), 74.0 * scale_value, 74.0 * scale_value, Color(0.86, 0.96, 0.94, 1.0))
+				return
 			var l_tex: Texture2D = world_bank.get_prop("courtyard_lantern")
 			if l_tex != null:
 				_draw_soft_glow(pos + Vector2(0.0, -28.0) * scale_value, 42.0 * scale_value, Color(palette.sage_light, 0.22))
@@ -1221,6 +1267,28 @@ func _draw_combat_vfx(palette: Dictionary) -> void:
 		InkCombatVfx.draw_lantern_projectile(self, projectile, palette, visual_time)
 	for slash in sim.slashes:
 		InkCombatVfx.draw_slash(self, slash, palette, visual_time)
+		if world_bank != null:
+			var s_face: String = str(slash.get("face", ""))
+			var max_sl: float = maxf(0.01, float(slash.get("max_life", 0.35)))
+			var prog: float = 1.0 - clampf(float(slash.get("life", 0.0)) / max_sl, 0.0, 1.0)
+			var pfx_frame: Dictionary = {}
+			if s_face == "dan":
+				pfx_frame = world_bank.get_pixelfx_frame("pixelfx_dan_sleeve", prog)
+			elif s_face == "sheng":
+				pfx_frame = world_bank.get_pixelfx_frame("pixelfx_sheng_pierce", prog)
+			elif s_face == "boss_seal_burst":
+				pfx_frame = world_bank.get_pixelfx_frame("pixelfx_boss_seal", prog)
+			elif s_face == "flip":
+				pfx_frame = world_bank.get_system_vfx_frame("sys_realm_shift", prog)
+			if not pfx_frame.is_empty():
+				var spos: Vector2 = slash.get("pos", Vector2.ZERO)
+				var srad: float = maxf(72.0, float(slash.get("radius", 96.0)) * 1.45)
+				draw_texture_rect_region(
+					pfx_frame["texture"],
+					Rect2(spos - Vector2(srad * 0.5, srad * 0.5), Vector2(srad, srad)),
+					pfx_frame["region"],
+					Color(1.0, 1.0, 1.0, 0.82 * (1.0 - prog * 0.35))
+				)
 	for imp in sim.hit_impacts:
 		InkCombatVfx.draw_hit_impact(self, imp, palette)
 	for pt in sim.particles:

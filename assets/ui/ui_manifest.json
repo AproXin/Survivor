@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "portraits": [
+    {
+      "id": "portrait_mortal",
+      "name": "提灯少年 · 头像",
+      "kind": "portrait",
+      "file": "ui/portrait_mortal.png",
+      "res_path": "res://assets/ui/portrait_mortal.png",
+      "width": 64,
+      "height": 64,
+      "desc": "凡界主角 64×64 像素水墨八角头像（琥珀暖灯框 · 零朱砂）"
+    },
+    {
+      "id": "portrait_sheng",
+      "name": "武生（阳面）· 头像",
+      "kind": "portrait",
+      "file": "ui/portrait_sheng.png",
+      "res_path": "res://assets/ui/portrait_sheng.png",
+      "width": 64,
+      "height": 64,
+      "desc": "诡界阳面主角 64×64 像素水墨八角头像（霜银刀锋框 · 零朱砂）"
+    },
+    {
+      "id": "portrait_dan",
+      "name": "青衣旦（阴面）· 头像",
+      "kind": "portrait",
+      "file": "ui/portrait_dan.png",
+      "res_path": "res://assets/ui/portrait_dan.png",
+      "width": 64,
+      "height": 64,
+      "desc": "诡界阴面主角 64×64 像素水墨八角头像（碧玉青莲框 · 零朱砂）"
+    },
+    {
+      "id": "portrait_magistrate",
+      "name": "纸扎判官（Boss）· 头像",
+      "kind": "portrait",
+      "file": "ui/portrait_magistrate.png",
+      "res_path": "res://assets/ui/portrait_magistrate.png",
+      "width": 64,
+      "height": 64,
+      "desc": "诡界 Boss 64×64 像素水墨八角头像（朱砂敕令框）"
+    }
+  ],
+  "hud_slices": [
+    {
+      "id": "hud_lantern_gauge",
+      "name": "提灯油槽框架",
+      "kind": "hud",
+      "file": "ui/hud_lantern_gauge.png",
+      "res_path": "res://assets/ui/hud_lantern_gauge.png",
+      "width": 192,
+      "height": 40,
+      "desc": "铜盏灯芯与灯油刻度槽框架（支持 Godot TextureProgressBar）"
+    },
+    {
+      "id": "hud_yinyang_compass",
+      "name": "阴阳双面罗盘",
+      "kind": "hud",
+      "file": "ui/hud_yinyang_compass.png",
+      "res_path": "res://assets/ui/hud_yinyang_compass.png",
+      "width": 72,
+      "height": 72,
+      "desc": "武生阳面 ↔ 青衣旦阴面翻面切换太极罗盘（零朱砂）"
+    },
+    {
+      "id": "hud_boss_bar",
+      "name": "判官朱墨血条",
+      "kind": "hud",
+      "file": "ui/hud_boss_bar.png",
+      "res_path": "res://assets/ui/hud_boss_bar.png",
+      "width": 280,
+      "height": 36,
+      "desc": "诡界头目阶段分段血条框（含 33% / 66% 狂暴刻度）"
+    },
+    {
+      "id": "hud_upgrade_card",
+      "name": "局内名物卡框",
+      "kind": "hud",
+      "file": "ui/hud_upgrade_card.png",
+      "res_path": "res://assets/ui/hud_upgrade_card.png",
+      "width": 144,
+      "height": 192,
+      "desc": "三选一宣纸回纹铭牌卡框（可作 Godot NinePatchRect）"
+    },
+    {
+      "id": "hud_taboo_seal",
+      "name": "禁忌赤印徽章",
+      "kind": "hud",
+      "file": "ui/hud_taboo_seal.png",
+      "res_path": "res://assets/ui/hud_taboo_seal.png",
+      "width": 72,
+      "height": 72,
+      "desc": "夜幕禁忌触犯「禁」字八角朱砂敕印"
+    }
+  ]
+}

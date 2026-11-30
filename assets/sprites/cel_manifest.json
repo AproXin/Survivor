@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "4.1",
   "actors": [
     {
       "key": "player_mortal",
@@ -27,7 +27,7 @@
       "file": "player_mortal_cel.png",
       "json_file": "player_mortal_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 80.3
+      "effective_height_px": 82.0
     },
     {
       "key": "player_sheng",
@@ -55,7 +55,7 @@
       "file": "player_sheng_cel.png",
       "json_file": "player_sheng_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 81.1
+      "effective_height_px": 84.3
     },
     {
       "key": "player_dan",
@@ -83,7 +83,7 @@
       "file": "player_dan_cel.png",
       "json_file": "player_dan_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 81.9
+      "effective_height_px": 83.0
     },
     {
       "key": "wolf",
@@ -107,7 +107,7 @@
       "file": "enemy_wolf_cel.png",
       "json_file": "enemy_wolf_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 48.4
+      "effective_height_px": 57.0
     },
     {
       "key": "boar",
@@ -131,7 +131,7 @@
       "file": "enemy_boar_cel.png",
       "json_file": "enemy_boar_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 55.4
+      "effective_height_px": 64.0
     },
     {
       "key": "treant",
@@ -155,7 +155,7 @@
       "file": "enemy_treant_cel.png",
       "json_file": "enemy_treant_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 87.6
+      "effective_height_px": 87.5
     },
     {
       "key": "shanxiao",
@@ -179,7 +179,7 @@
       "file": "enemy_shanxiao_cel.png",
       "json_file": "enemy_shanxiao_cel.json",
       "allow_vermilion": true,
-      "effective_height_px": 101.9
+      "effective_height_px": 101.3
     },
     {
       "key": "ghost",
@@ -203,7 +203,7 @@
       "file": "ghost_cel.png",
       "json_file": "ghost_cel.json",
       "allow_vermilion": false,
-      "effective_height_px": 60.9
+      "effective_height_px": 67.0
     },
     {
       "key": "jiangshi",
@@ -226,8 +226,104 @@
       "qa_json": "jiangshi_cel.qa.json",
       "file": "jiangshi_cel.png",
       "json_file": "jiangshi_cel.json",
+      "allow_vermilion": false,
+      "effective_height_px": 71.8
+    },
+    {
+      "key": "wisp_caster",
+      "name": "幽灯咒师",
+      "role": "诡界远程 · 4方向 · 幽火三星弹",
+      "category": "night_enemy",
+      "size": 64,
+      "scale": 1.32,
+      "offset_y": -15,
+      "fps": 10,
+      "directions": [
+        "s",
+        "e",
+        "n",
+        "w"
+      ],
+      "direction_count": 4,
+      "cel_path": "res://assets/sprites/wisp_caster_cel.png",
+      "aseprite_json": "res://assets/sprites/wisp_caster_cel.json",
+      "qa_json": "wisp_caster_cel.qa.json",
+      "file": "wisp_caster_cel.png",
+      "json_file": "wisp_caster_cel.json",
+      "allow_vermilion": false,
+      "effective_height_px": 70.0
+    },
+    {
+      "key": "elite_ghost",
+      "name": "噬魂煞鬼（精英）",
+      "role": "诡界精英 · 4方向 · 血符啸袭",
+      "category": "night_elite",
+      "size": 64,
+      "scale": 1.44,
+      "offset_y": -16,
+      "fps": 10,
+      "directions": [
+        "s",
+        "e",
+        "n",
+        "w"
+      ],
+      "direction_count": 4,
+      "cel_path": "res://assets/sprites/elite_ghost_cel.png",
+      "aseprite_json": "res://assets/sprites/elite_ghost_cel.json",
+      "qa_json": "elite_ghost_cel.qa.json",
+      "file": "elite_ghost_cel.png",
+      "json_file": "elite_ghost_cel.json",
       "allow_vermilion": true,
-      "effective_height_px": 75.4
+      "effective_height_px": 79.2
+    },
+    {
+      "key": "elite_jiangshi",
+      "name": "镇煞铜甲僵（精英）",
+      "role": "诡界精英 · 4方向 · 官印重跃",
+      "category": "night_elite",
+      "size": 64,
+      "scale": 1.5,
+      "offset_y": -20,
+      "fps": 9,
+      "directions": [
+        "s",
+        "e",
+        "n",
+        "w"
+      ],
+      "direction_count": 4,
+      "cel_path": "res://assets/sprites/elite_jiangshi_cel.png",
+      "aseprite_json": "res://assets/sprites/elite_jiangshi_cel.json",
+      "qa_json": "elite_jiangshi_cel.qa.json",
+      "file": "elite_jiangshi_cel.png",
+      "json_file": "elite_jiangshi_cel.json",
+      "allow_vermilion": true,
+      "effective_height_px": 81.0
+    },
+    {
+      "key": "punisher",
+      "name": "白无常（惩戒者）",
+      "role": "禁忌惩戒 · 4方向 · 勾魂赤链",
+      "category": "night_elite",
+      "size": 64,
+      "scale": 1.56,
+      "offset_y": -20,
+      "fps": 10,
+      "directions": [
+        "s",
+        "e",
+        "n",
+        "w"
+      ],
+      "direction_count": 4,
+      "cel_path": "res://assets/sprites/punisher_cel.png",
+      "aseprite_json": "res://assets/sprites/punisher_cel.json",
+      "qa_json": "punisher_cel.qa.json",
+      "file": "punisher_cel.png",
+      "json_file": "punisher_cel.json",
+      "allow_vermilion": true,
+      "effective_height_px": 85.8
     },
     {
       "key": "boss_magistrate",
@@ -252,6 +348,30 @@
       "json_file": "boss_magistrate_cel.json",
       "allow_vermilion": true,
       "effective_height_px": 115.9
+    },
+    {
+      "key": "white_stranger",
+      "name": "白衣异客",
+      "role": "诡界奇人 · 4方向 · 素袖墨扇",
+      "category": "npc",
+      "size": 64,
+      "scale": 1.34,
+      "offset_y": -16,
+      "fps": 10,
+      "directions": [
+        "s",
+        "e",
+        "n",
+        "w"
+      ],
+      "direction_count": 4,
+      "cel_path": "res://assets/sprites/white_stranger_cel.png",
+      "aseprite_json": "res://assets/sprites/white_stranger_cel.json",
+      "qa_json": "white_stranger_cel.qa.json",
+      "file": "white_stranger_cel.png",
+      "json_file": "white_stranger_cel.json",
+      "allow_vermilion": false,
+      "effective_height_px": 73.7
     }
   ]
 }

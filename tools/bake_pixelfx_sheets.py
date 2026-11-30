@@ -26,6 +26,10 @@ PALETTE = {
     "sage_dark": (73, 85, 79),
     "sage_mid": (110, 127, 116),
     "sage_light": (147, 168, 148),
+    "jade_deep": (27, 66, 68),
+    "jade_mid": (70, 150, 138),
+    "jade_bright": (136, 226, 202),
+    "moon_cyan": (200, 247, 232),
     "bone_dark": (185, 176, 154),
     "bone": (237, 230, 214),
     "bone_bright": (250, 246, 234),
@@ -40,7 +44,7 @@ PALETTE = {
 EFFECTS = [
     {"id": "pixelfx_mortal_fireball", "actor": "player_mortal", "name": "引灯焚火 · 双螺旋火球", "vermilion": False, "desc": "内旋聚焰 + 双螺旋龙尾金焰火球与8瓣莲焰爆裂（零朱砂）"},
     {"id": "pixelfx_sheng_pierce", "actor": "player_sheng", "name": "游龙惊鸿 · 墨龙三穿", "vermilion": False, "desc": "居合闪芒 + 墨龙穿云枪锋、破空音爆环与X贯星斩（零朱砂）"},
-    {"id": "pixelfx_dan_sleeve", "actor": "player_dan", "name": "水袖惊鸿 · 墨月旋风", "vermilion": False, "desc": "220° 双层 S 形水袖长绫、青玉飞花与双重回风月刃（零朱砂）"},
+    {"id": "pixelfx_dan_sleeve", "actor": "player_dan", "name": "青莲月斩 · 寒漪水袖阵", "vermilion": False, "desc": "碧潭旋涡八瓣青莲阵 + 双青玉水袖翻波、寒月大斩弧与三重X月刃斩（参考 pixelfx · 零朱砂）"},
     {"id": "pixelfx_wolf_claws", "actor": "wolf", "name": "暗影双噬 · 裂爪", "vermilion": False, "desc": "上下骨牙咬合与三道错位裂爪及墨滴飞溅（零朱砂）"},
     {"id": "pixelfx_boar_charge", "actor": "boar", "name": "踏尘蓄角 · 音爆锥", "vermilion": False, "desc": "双层破风音爆锥与蹄尘重撞冲击环（零朱砂）"},
     {"id": "pixelfx_treant_thorns", "actor": "treant", "name": "古木沉根 · 荆棘牢", "vermilion": False, "desc": "苍藤根须圈与6根内弯荆棘牢笼及青叶风暴（严禁朱砂）"},
@@ -48,6 +52,11 @@ EFFECTS = [
     {"id": "pixelfx_ghost_wisp", "actor": "ghost", "name": "裂魂哭啸 · 双螺旋鬼火", "vermilion": False, "desc": "双波魂啸声环、DNA双螺旋鬼火与幽青塌缩（零朱砂）"},
     {"id": "pixelfx_jiangshi_claws", "actor": "jiangshi", "name": "镇尸破符 · 刚直双爪", "vermilion": False, "desc": "僵跃尘环、飞脱黄符与刚直双骨爪下劈（零朱砂）"},
     {"id": "pixelfx_boss_seal", "actor": "boss_magistrate", "name": "朱笔勾魂 · 敕令天柱", "vermilion": True, "desc": "Boss 巨幅朱墨挥毫、旋转镇魂符与天落敕令光柱"},
+    {"id": "pixelfx_wisp_tri_orbs", "actor": "wisp_caster", "name": "幽冥三星 · 鬼火灯阵", "vermilion": False, "desc": "碧玉灵珠聚能与三枚追踪幽青鬼火弧弹（零朱砂）"},
+    {"id": "pixelfx_elite_ghost_wail", "actor": "elite_ghost", "name": "血符噬魂 · 怨啸双爪", "vermilion": True, "desc": "精英朱砂怨啸声波与交叉撕魂血爪"},
+    {"id": "pixelfx_elite_jiangshi_seal", "actor": "elite_jiangshi", "name": "镇煞朱印 · 铜甲重跃", "vermilion": True, "desc": "三连朱金官符旋飞与铜甲重劈镇煞地环"},
+    {"id": "pixelfx_punisher_chain", "actor": "punisher", "name": "律令断魂 · 勾魂赤链", "vermilion": True, "desc": "玄铁勾魂锁链穿刺与赤印锁魂环"},
+    {"id": "pixelfx_stranger_fan", "actor": "white_stranger", "name": "素衣月华 · 墨扇纸蝶", "vermilion": False, "desc": "双层月白墨扇弦弧与飘舞纸蝶寒星（零朱砂）"},
 ]
 
 
@@ -193,25 +202,41 @@ def render_effect_frame(effect_id: str, u: float) -> DualPixelFrame:
         f.cross_spark(tx, 32, int(12 * fade) + 2, PALETTE["bone"], PALETTE["bone_bright"], fade)
 
     elif effect_id == "pixelfx_dan_sleeve":
-        a_end = -1.9 + eu * 3.8
-        # Twin S-wave silk ribbons + fluttering pearl petals
+        # Jade Whirlpool Lotus Ring + Twin Jade-Ivory Silk Ribbons + Scythe-Reap Crescent + X-Moon Sparks
+        f.ring("color", 24, 46, 12 + eu * 12, 5 + eu * 5, 2.2, PALETTE["jade_mid"], 0.84 * fade)
+        f.ring("light", 24, 46, 10 + eu * 10, 4 + eu * 4, 1.4, PALETTE["moon_cyan"], 0.78 * fade)
+        a_end = -1.7 + eu * 3.55
         steps = 22
-        for layer, rad, col_out, col_in in ((0, 24.0, PALETTE["bone"], PALETTE["bone_bright"]), (1, 17.5, PALETTE["sage_mid"], PALETTE["sage_light"])):
+        for layer, rad, col_out, col_in in (
+            (0, 25.0, PALETTE["jade_mid"], PALETTE["jade_bright"]),
+            (1, 18.0, PALETTE["jade_deep"], PALETTE["moon_cyan"]),
+        ):
             prev_pt = None
             for i in range(steps + 1):
                 frac = i / steps
-                ang = -1.9 + (a_end + 1.9) * frac
-                rr = rad + math.sin(frac * math.pi * 3.0 + layer * 1.4) * 3.2
-                pt = (28 + math.cos(ang) * rr, 32 + math.sin(ang) * rr * 0.78)
+                ang = -1.7 + (a_end + 1.7) * frac
+                rr = rad + math.sin(frac * math.pi * 3.6 + layer * 1.5) * 3.4
+                pt = (26 + math.cos(ang) * rr, 32 + math.sin(ang) * rr * 0.76)
                 if prev_pt is not None:
                     env = math.sin(frac * math.pi)
-                    f.line("color", prev_pt[0], prev_pt[1], pt[0], pt[1], (5.5 if layer == 0 else 4.0) * env * fade + 1.5, PALETTE["ink_deep"], 0.88 * fade)
-                    f.line("color", prev_pt[0], prev_pt[1], pt[0], pt[1], (4.2 if layer == 0 else 3.0) * env * fade + 1.0, col_out, 0.92 * fade)
-                    f.line("light", prev_pt[0], prev_pt[1], pt[0], pt[1], 2.0 * env * fade + 0.8, col_in, 0.94 * fade)
+                    f.line("color", prev_pt[0], prev_pt[1], pt[0], pt[1], (6.0 if layer == 0 else 4.2) * env * fade + 1.6, PALETTE["ink_deep"], 0.92 * fade)
+                    f.line("color", prev_pt[0], prev_pt[1], pt[0], pt[1], (4.6 if layer == 0 else 3.2) * env * fade + 1.0, col_out, 0.95 * fade)
+                    f.line("light", prev_pt[0], prev_pt[1], pt[0], pt[1], 2.2 * env * fade + 0.8, col_in, 0.96 * fade)
                 prev_pt = pt
-        for k in range(6):
-            pa = -1.5 + k * 0.62
-            f.disc("light", 28 + math.cos(pa) * (25 + eu * 6), 32 + math.sin(pa) * (20 + eu * 5), 1.4, PALETTE["bone_bright"] if k % 2 == 0 else PALETTE["sage_light"], 0.92 * fade)
+        # Giant scythe-reap lunar crescent + cross-slash impact star
+        cx_c = 28 + eu * 14
+        f.ring("color", cx_c, 32, 18, 22, 4.4 * fade + 1.2, PALETTE["jade_mid"], 0.92 * fade, -1.05, 1.05)
+        f.ring("light", cx_c + 1, 32, 18, 22, 2.2 * fade + 0.8, PALETTE["bone_bright"], 0.98 * fade, -0.95, 0.95)
+        if u >= 0.25:
+            sx = min(56, int(36 + eu * 14))
+            f.line("light", sx - 6, 25, sx + 6, 39, 1.8, PALETTE["moon_cyan"], 0.95 * fade)
+            f.line("light", sx - 6, 39, sx + 6, 25, 1.8, PALETTE["moon_cyan"], 0.95 * fade)
+            f.cross_spark(sx, 32, int(10 * fade) + 2, PALETTE["jade_bright"], PALETTE["bone_bright"], fade)
+        for k in range(8):
+            pa = -1.6 + k * 0.48 + eu * 0.7
+            px = 27 + math.cos(pa) * (22 + eu * 9)
+            py = 32 + math.sin(pa) * (18 + eu * 7)
+            f.disc("light", px, py, 1.5, PALETTE["bone_bright"] if k % 2 == 0 else PALETTE["jade_bright"], 0.95 * fade)
 
     elif effect_id == "pixelfx_wolf_claws":
         # Snapping upper/lower bone fangs + 3 jagged diagonal claw rakes
@@ -288,6 +313,59 @@ def render_effect_frame(effect_id: str, u: float) -> DualPixelFrame:
             f.line("light", 32, 4, 32, 46, 2.5 * pf + 1.0, PALETTE["bone_bright"], 1.0 * pf)
             f.cross_spark(32, 42, int(14 * pf) + 2, PALETTE["vermilion_bright"], PALETTE["bone_bright"], pf)
 
+    elif effect_id == "pixelfx_wisp_tri_orbs":
+        # 3 orbiting/shooting jade spirit orbs (ZERO vermilion!)
+        f.ring("color", 32, 32, 10 + eu * 16, 10 + eu * 16, 2.2, PALETTE["jade_deep"], 0.8 * fade)
+        for k in range(3):
+            a = k * (math.tau / 3.0) + u * 5.2
+            rad = 8.0 + eu * 16.0
+            wx = 32 + math.cos(a) * rad
+            wy = 32 + math.sin(a) * rad
+            f.disc("color", wx, wy, 4.2 * fade + 1.2, PALETTE["jade_mid"], 0.9 * fade)
+            f.disc("light", wx, wy, 5.2 * fade + 1.2, PALETTE["jade_bright"], 0.72 * fade)
+            f.disc("light", wx, wy, 2.2 * fade + 0.8, PALETTE["bone_bright"], 0.98 * fade)
+        f.cross_spark(32, 32, int(10 * fade) + 2, PALETTE["moon_cyan"], PALETTE["bone_bright"], fade)
+
+    elif effect_id == "pixelfx_elite_ghost_wail":
+        r = 8 + eu * 20
+        f.ring("color", 24 + eu * 12, 32, r, r * 1.1, 3.6 * fade + 1.2, PALETTE["ink_deep"], 0.92 * fade, -1.1, 1.1)
+        f.ring("light", 26 + eu * 12, 32, r, r * 1.1, 2.2 * fade + 1.0, PALETTE["vermilion_bright"], 0.96 * fade, -1.0, 1.0)
+        f.line("color", 18, 16, 48, 46, 4.5 * fade + 1.2, PALETTE["ink_deep"], 0.95 * fade)
+        f.line("light", 18, 16, 48, 46, 2.2 * fade + 0.8, PALETTE["vermilion_bright"], 0.98 * fade)
+        f.line("color", 48, 16, 18, 46, 4.5 * fade + 1.2, PALETTE["ink_deep"], 0.95 * fade)
+        f.line("light", 48, 16, 18, 46, 2.2 * fade + 0.8, PALETTE["vermilion_bright"], 0.98 * fade)
+        f.cross_spark(33, 31, int(11 * fade) + 2, PALETTE["vermilion_bright"], PALETTE["bone_bright"], fade)
+
+    elif effect_id == "pixelfx_elite_jiangshi_seal":
+        r = 10 + eu * 19
+        f.ring("color", 32, 46, r, r * 0.5, 4.2 * fade + 1.2, PALETTE["vermilion_dark"], 0.94 * fade)
+        f.ring("light", 32, 46, r, r * 0.5, 2.4 * fade + 1.0, PALETTE["vermilion_bright"], 0.98 * fade)
+        f.ring("light", 32, 46, r * 0.68, r * 0.34, 1.8, PALETTE["amber_bright"], 0.86 * fade)
+        for sx in (24, 40):
+            f.line("color", sx, 10, sx, 14 + eu * 34, 4.6 * fade + 1.2, PALETTE["ink_deep"], 0.96 * fade)
+            f.line("light", sx, 10, sx, 14 + eu * 34, 2.2 * fade + 0.8, PALETTE["vermilion_bright"], 0.98 * fade)
+        f.cross_spark(32, 34, int(12 * fade) + 2, PALETTE["vermilion_bright"], PALETTE["bone_bright"], fade)
+
+    elif effect_id == "pixelfx_punisher_chain":
+        reach = 10 + eu * 46
+        f.line("color", 6, 32, reach, 32, 4.5 * fade + 1.5, PALETTE["ink_deep"], 0.96 * fade)
+        f.line("color", 6, 32, reach, 32, 2.5 * fade + 1.0, PALETTE["grey_light"], 0.92 * fade)
+        for lx in range(10, int(reach), 8):
+            f.ring("light", lx, 32, 3.2, 2.2, 1.4, PALETTE["vermilion_bright"] if (lx // 8) % 2 == 0 else PALETTE["bone_bright"], 0.95 * fade)
+        f.cross_spark(int(min(58, reach)), 32, int(10 * fade) + 2, PALETTE["vermilion_bright"], PALETTE["bone_bright"], fade)
+
+    elif effect_id == "pixelfx_stranger_fan":
+        r = 12 + eu * 18
+        f.ring("color", 24 + eu * 10, 32, r, r * 0.85, 5.2 * fade + 1.4, PALETTE["ink_deep"], 0.92 * fade, -1.1, 1.1)
+        f.ring("color", 24 + eu * 10, 32, r, r * 0.85, 3.4 * fade + 1.0, PALETTE["grey_light"], 0.9 * fade, -1.05, 1.05)
+        f.ring("light", 25 + eu * 10, 32, r, r * 0.85, 2.0 * fade + 0.8, PALETTE["moon_cyan"], 0.96 * fade, -1.0, 1.0)
+        for k in range(5):
+            a = -0.9 + k * 0.45 + u * 0.5
+            px = 26 + math.cos(a) * (14 + eu * 16)
+            py = 32 + math.sin(a) * (12 + eu * 14)
+            f.disc("light", px, py, 2.2 * fade + 0.8, PALETTE["bone_bright"], 0.94 * fade)
+        f.cross_spark(38, 32, int(10 * fade) + 2, PALETTE["moon_cyan"], PALETTE["bone_bright"], fade)
+
     return f
 
 
@@ -317,7 +395,7 @@ def main():
     for eff in EFFECTS:
         sheet = bytearray(sheet_w * sheet_h * 4)
         for fi in range(frame_count):
-            u = fi / max(1, frame_count - 1)
+            u = (fi + 0.15) / float(frame_count)
             fr = render_effect_frame(eff["id"], u)
             comp = fr.composite_rgba()
             for y in range(frame_size):

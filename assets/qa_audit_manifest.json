@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "godot_target": "4.7.2 (GL Compatibility)",
+  "generated_at": "2026-11-30T05:14:21Z",
+  "all_passed": true,
+  "total_assets": 137,
+  "categories_passed": 9,
+  "categories_total": 9,
+  "categories": [
+    {
+      "id": "sprites_cel",
+      "name": "全角色多向 Cel-Ink 序列帧",
+      "count": 15,
+      "unit": "套角色图集",
+      "detail": "15 角色 · 1608 帧躯干锁点序列（3 主角 8向 + 12 敌怪/Boss/奇人 4向）",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "pixelfx_attack",
+      "name": "全角色双缓冲攻击 PixelFX",
+      "count": 15,
+      "unit": "套 8帧图集",
+      "detail": "15 套 512×64 透明双缓冲 PixelFX 烘焙序列",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "pixelfx_system",
+      "name": "核心机制系统 PixelFX",
+      "count": 6,
+      "unit": "套 8帧图集",
+      "detail": "6 套 512×64 透明双缓冲 PixelFX 烘焙序列",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "world_animated",
+      "name": "渡墨镇与荒野动态环境循环",
+      "count": 6,
+      "unit": "套 4帧动态图",
+      "detail": "祖火坛 / 街灯 / 暗潭水 / 冥河水 / 鬼市摊 / 幽篁竹林",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "world_static",
+      "name": "地图砖瓦、建筑与双界地标",
+      "count": 38,
+      "unit": "件精修美术",
+      "detail": "12 块无缝砖瓦 + 6 建筑 + 12 物件 + 8 地标",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "items_and_pickups",
+      "name": "局内名物图标与悬浮掉落动画",
+      "count": 32,
+      "unit": "项道具资源",
+      "detail": "28 枚精修像素图标 + 4 套 256×64 浮光掉落循环",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "ui_kit",
+      "name": "像素头像立绘与实机 HUD 套件",
+      "count": 9,
+      "unit": "件界面切图",
+      "detail": "4 枚八角水墨头像 + 5 套原生像素 HUD 框",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "audio_sfx",
+      "name": "戏曲水墨原声 WAV 音效库",
+      "count": 16,
+      "unit": "组原声 WAV",
+      "detail": "44.1kHz 16-bit 单声道 PCM（小锣 / 惊堂木 / 勾魂链 / 水袖 / 焚火等）",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "godot_wiring",
+      "name": "Godot 4.7.2 运行时脚本接线",
+      "count": 12,
+      "unit": "项核心绑定",
+      "detail": "main.gd / world_asset_bank.gd / renderer.gd / hud.gd 全量实机渲染与音画同步",
+      "passed": true,
+      "issues": []
+    }
+  ]
+}
