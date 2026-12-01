@@ -1,0 +1,1760 @@
+{
+  "actor_count": 15,
+  "total_issues": 8,
+  "total_warnings": 5,
+  "actors": [
+    {
+      "key": "player_mortal",
+      "name": "提灯少年",
+      "status": "FAIL",
+      "frame_size": "96x96",
+      "total_frames": 232,
+      "total_tags": 54,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "s: rel_torso_x 6.0 -> -1.95 (8.0px)"
+        }
+      ],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 650.0,
+          "durations": [
+            170.0,
+            155.0,
+            170.0,
+            155.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 6.0,
+          "rel_tx_span": 0.0,
+          "med_h": 84.5,
+          "med_w": 70.0,
+          "min_adj_diff": 0.065,
+          "min_adj_iou": 0.94,
+          "clipped": 0
+        },
+        "move": {
+          "count": 8,
+          "total_dur_ms": 616.0,
+          "durations": [
+            80.0,
+            76.0,
+            74.0,
+            78.0,
+            80.0,
+            76.0,
+            74.0,
+            78.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 4.95,
+          "rel_tx_span": 0.3,
+          "med_h": 84.0,
+          "med_w": 70.0,
+          "min_adj_diff": 0.062,
+          "min_adj_iou": 0.85,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            92.0,
+            82.0,
+            62.0,
+            74.0,
+            86.0,
+            96.0
+          ],
+          "med_rel_foot": -0.3,
+          "rel_foot_span": 0.3,
+          "med_rel_tx": 6.75,
+          "rel_tx_span": 3.0,
+          "med_h": 80.5,
+          "med_w": 72.0,
+          "min_adj_diff": 0.707,
+          "min_adj_iou": 0.46,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 4.71,
+          "rel_tx_span": 0.51,
+          "med_h": 84.5,
+          "med_w": 69.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.7,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -3.0,
+          "rel_foot_span": 3.0,
+          "med_rel_tx": 5.02,
+          "rel_tx_span": 5.59,
+          "med_h": 80.0,
+          "med_w": 72.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.0,
+          "clipped": 0
+        },
+        "flip": {
+          "count": 6,
+          "total_dur_ms": 410.0,
+          "durations": [
+            72.0,
+            62.0,
+            58.0,
+            62.0,
+            72.0,
+            84.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.7,
+          "med_rel_tx": 0.18,
+          "rel_tx_span": 10.52,
+          "med_h": 87.5,
+          "med_w": 62.5,
+          "min_adj_diff": 0.86,
+          "min_adj_iou": 0.35,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "player_sheng",
+      "name": "武生（阳面）",
+      "status": "PASS",
+      "frame_size": "96x96",
+      "total_frames": 232,
+      "total_tags": 54,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 650.0,
+          "durations": [
+            170.0,
+            155.0,
+            170.0,
+            155.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 1.0,
+          "rel_tx_span": 0.0,
+          "med_h": 88.5,
+          "med_w": 63.0,
+          "min_adj_diff": 0.065,
+          "min_adj_iou": 0.95,
+          "clipped": 0
+        },
+        "move": {
+          "count": 8,
+          "total_dur_ms": 616.0,
+          "durations": [
+            80.0,
+            76.0,
+            74.0,
+            78.0,
+            80.0,
+            76.0,
+            74.0,
+            78.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.55,
+          "rel_tx_span": 0.5,
+          "med_h": 88.0,
+          "med_w": 63.0,
+          "min_adj_diff": 0.141,
+          "min_adj_iou": 0.84,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 6,
+          "total_dur_ms": 460.0,
+          "durations": [
+            64.0,
+            62.0,
+            62.0,
+            76.0,
+            90.0,
+            106.0
+          ],
+          "med_rel_foot": -0.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 2.5,
+          "rel_tx_span": 7.8,
+          "med_h": 87.0,
+          "med_w": 66.5,
+          "min_adj_diff": 0.521,
+          "min_adj_iou": 0.43,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.7,
+          "rel_tx_span": 0.0,
+          "med_h": 88.0,
+          "med_w": 63.0,
+          "min_adj_diff": 0.991,
+          "min_adj_iou": 0.77,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -4.0,
+          "rel_foot_span": 3.0,
+          "med_rel_tx": -0.6,
+          "rel_tx_span": 0.7,
+          "med_h": 85.0,
+          "med_w": 62.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.01,
+          "clipped": 0
+        },
+        "flip": {
+          "count": 6,
+          "total_dur_ms": 410.0,
+          "durations": [
+            72.0,
+            62.0,
+            58.0,
+            62.0,
+            72.0,
+            84.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.3,
+          "med_rel_tx": -0.95,
+          "rel_tx_span": 2.5,
+          "med_h": 91.5,
+          "med_w": 69.5,
+          "min_adj_diff": 0.847,
+          "min_adj_iou": 0.44,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "player_dan",
+      "name": "青衣旦（阴面）",
+      "status": "PASS",
+      "frame_size": "96x96",
+      "total_frames": 232,
+      "total_tags": 54,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 650.0,
+          "durations": [
+            170.0,
+            155.0,
+            170.0,
+            155.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 3.0,
+          "rel_tx_span": 1.0,
+          "med_h": 83.5,
+          "med_w": 34.0,
+          "min_adj_diff": 0.209,
+          "min_adj_iou": 0.96,
+          "clipped": 0
+        },
+        "move": {
+          "count": 8,
+          "total_dur_ms": 616.0,
+          "durations": [
+            80.0,
+            76.0,
+            74.0,
+            78.0,
+            80.0,
+            76.0,
+            74.0,
+            78.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -1.05,
+          "rel_tx_span": 1.31,
+          "med_h": 83.0,
+          "med_w": 34.0,
+          "min_adj_diff": 0.745,
+          "min_adj_iou": 0.86,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 6,
+          "total_dur_ms": 516.0,
+          "durations": [
+            82.0,
+            80.0,
+            72.0,
+            86.0,
+            96.0,
+            100.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 4.5,
+          "rel_tx_span": 9.6,
+          "med_h": 83.5,
+          "med_w": 44.5,
+          "min_adj_diff": 0.447,
+          "min_adj_iou": 0.41,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -1.43,
+          "rel_tx_span": 0.11,
+          "med_h": 83.0,
+          "med_w": 34.0,
+          "min_adj_diff": 0.982,
+          "min_adj_iou": 0.8,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 3.0,
+          "med_rel_tx": 0.05,
+          "rel_tx_span": 2.42,
+          "med_h": 60.0,
+          "med_w": 51.0,
+          "min_adj_diff": 0.986,
+          "min_adj_iou": 0.18,
+          "clipped": 0
+        },
+        "flip": {
+          "count": 6,
+          "total_dur_ms": 410.0,
+          "durations": [
+            72.0,
+            62.0,
+            58.0,
+            62.0,
+            72.0,
+            84.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.3,
+          "med_rel_tx": 0.04,
+          "rel_tx_span": 4.64,
+          "med_h": 89.5,
+          "med_w": 54.0,
+          "min_adj_diff": 0.816,
+          "min_adj_iou": 0.47,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "wolf",
+      "name": "山狼",
+      "status": "FAIL",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "e: rel_torso_x 1.0 -> -4.38 (5.4px)"
+        }
+      ],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 1.0,
+          "rel_tx_span": 0.0,
+          "med_h": 28.5,
+          "med_w": 60.0,
+          "min_adj_diff": 0.209,
+          "min_adj_iou": 0.84,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -4.38,
+          "rel_tx_span": 2.71,
+          "med_h": 25.5,
+          "med_w": 60.0,
+          "min_adj_diff": 0.796,
+          "min_adj_iou": 0.51,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 292.0,
+          "durations": [
+            78.0,
+            58.0,
+            68.0,
+            88.0
+          ],
+          "med_rel_foot": -0.25,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 1.5,
+          "rel_tx_span": 3.5,
+          "med_h": 29.5,
+          "med_w": 59.0,
+          "min_adj_diff": 0.763,
+          "min_adj_iou": 0.36,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -3.54,
+          "rel_tx_span": 0.81,
+          "med_h": 28.0,
+          "med_w": 60.0,
+          "min_adj_diff": 0.997,
+          "min_adj_iou": 0.64,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": -2.35,
+          "rel_tx_span": 3.14,
+          "med_h": 20.0,
+          "med_w": 56.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "boar",
+      "name": "野猪",
+      "status": "WARN",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [
+        {
+          "type": "move_to_attack_tx_shift",
+          "detail": "e: rel_torso_x -1.84 -> 4.5 (6.3px)"
+        }
+      ],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 2.0,
+          "rel_tx_span": 0.0,
+          "med_h": 36.5,
+          "med_w": 60.0,
+          "min_adj_diff": 0.238,
+          "min_adj_iou": 0.95,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -1.84,
+          "rel_tx_span": 1.31,
+          "med_h": 36.5,
+          "med_w": 60.0,
+          "min_adj_diff": 0.487,
+          "min_adj_iou": 0.72,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 354.0,
+          "durations": [
+            110.0,
+            72.0,
+            76.0,
+            96.0
+          ],
+          "med_rel_foot": -0.25,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 4.5,
+          "rel_tx_span": 4.5,
+          "med_h": 35.0,
+          "med_w": 60.0,
+          "min_adj_diff": 0.784,
+          "min_adj_iou": 0.6,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -2.01,
+          "rel_tx_span": 1.1,
+          "med_h": 36.0,
+          "med_w": 59.5,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.75,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": -0.28,
+          "rel_tx_span": 1.86,
+          "med_h": 26.0,
+          "med_w": 57.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "treant",
+      "name": "树妖",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 1.0,
+          "rel_tx_span": 0.0,
+          "med_h": 54.5,
+          "med_w": 46.0,
+          "min_adj_diff": 0.153,
+          "min_adj_iou": 0.89,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.34,
+          "rel_tx_span": 2.26,
+          "med_h": 52.5,
+          "med_w": 44.0,
+          "min_adj_diff": 0.603,
+          "min_adj_iou": 0.72,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 386.0,
+          "durations": [
+            115.0,
+            78.0,
+            88.0,
+            105.0
+          ],
+          "med_rel_foot": 0.25,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 1.25,
+          "rel_tx_span": 4.5,
+          "med_h": 53.5,
+          "med_w": 46.5,
+          "min_adj_diff": 0.645,
+          "min_adj_iou": 0.35,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.03,
+          "rel_tx_span": 0.11,
+          "med_h": 54.0,
+          "med_w": 46.0,
+          "min_adj_diff": 0.999,
+          "min_adj_iou": 0.69,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": -0.46,
+          "rel_tx_span": 0.78,
+          "med_h": 39.0,
+          "med_w": 48.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.03,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "shanxiao",
+      "name": "山魈（白昼精英）",
+      "status": "FAIL",
+      "frame_size": "96x96",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 32,
+      "issues": [
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "e: rel_torso_x 8.0 -> -2.84 (10.8px)"
+        },
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "n: rel_torso_x 7.0 -> -0.78 (7.8px)"
+        },
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "s: rel_torso_x -7.0 -> 0.05 (7.0px)"
+        },
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "w: rel_torso_x -8.0 -> 1.84 (9.8px)"
+        }
+      ],
+      "warnings": [
+        {
+          "type": "move_to_attack_tx_shift",
+          "detail": "e: rel_torso_x -2.84 -> 8.0 (10.8px)"
+        },
+        {
+          "type": "move_to_attack_tx_shift",
+          "detail": "n: rel_torso_x -0.78 -> 6.4 (7.2px)"
+        },
+        {
+          "type": "move_to_attack_tx_shift",
+          "detail": "s: rel_torso_x 0.05 -> -6.0 (6.0px)"
+        },
+        {
+          "type": "move_to_attack_tx_shift",
+          "detail": "w: rel_torso_x 1.84 -> -8.0 (9.8px)"
+        }
+      ],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 8.0,
+          "rel_tx_span": 0.0,
+          "med_h": 84.0,
+          "med_w": 66.0,
+          "min_adj_diff": 0.109,
+          "min_adj_iou": 0.96,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -2.84,
+          "rel_tx_span": 3.54,
+          "med_h": 83.5,
+          "med_w": 67.0,
+          "min_adj_diff": 0.648,
+          "min_adj_iou": 0.73,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 380.0,
+          "durations": [
+            110.0,
+            74.0,
+            88.0,
+            108.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.8,
+          "med_rel_tx": 8.0,
+          "rel_tx_span": 2.5,
+          "med_h": 81.0,
+          "med_w": 67.5,
+          "min_adj_diff": 0.879,
+          "min_adj_iou": 0.54,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -2.66,
+          "rel_tx_span": 0.15,
+          "med_h": 84.5,
+          "med_w": 66.0,
+          "min_adj_diff": 0.995,
+          "min_adj_iou": 0.83,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -5.0,
+          "rel_foot_span": 4.0,
+          "med_rel_tx": -1.43,
+          "rel_tx_span": 2.79,
+          "med_h": 61.0,
+          "med_w": 67.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "ghost",
+      "name": "游魂",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": -4.0,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": -1.0,
+          "rel_tx_span": 0.0,
+          "med_h": 46.0,
+          "med_w": 46.0,
+          "min_adj_diff": 0.666,
+          "min_adj_iou": 0.89,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": -4.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.12,
+          "rel_tx_span": 0.68,
+          "med_h": 46.5,
+          "med_w": 46.5,
+          "min_adj_diff": 0.832,
+          "min_adj_iou": 0.75,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 340.0,
+          "durations": [
+            92.0,
+            68.0,
+            82.0,
+            98.0
+          ],
+          "med_rel_foot": -4.0,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 1.25,
+          "rel_tx_span": 5.5,
+          "med_h": 45.0,
+          "med_w": 49.5,
+          "min_adj_diff": 0.69,
+          "min_adj_iou": 0.42,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": -2.5,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": 0.07,
+          "rel_tx_span": 0.03,
+          "med_h": 46.0,
+          "med_w": 46.5,
+          "min_adj_diff": 0.991,
+          "min_adj_iou": 0.72,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": 0.8,
+          "rel_tx_span": 1.08,
+          "med_h": 33.0,
+          "med_w": 46.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.03,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "jiangshi",
+      "name": "行尸",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 2.0,
+          "rel_tx_span": 1.0,
+          "med_h": 51.5,
+          "med_w": 28.0,
+          "min_adj_diff": 0.214,
+          "min_adj_iou": 0.91,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 1.28,
+          "rel_tx_span": 1.04,
+          "med_h": 50.5,
+          "med_w": 32.5,
+          "min_adj_diff": 0.694,
+          "min_adj_iou": 0.64,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 336.0,
+          "durations": [
+            96.0,
+            66.0,
+            78.0,
+            96.0
+          ],
+          "med_rel_foot": -0.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 2.5,
+          "rel_tx_span": 4.4,
+          "med_h": 50.0,
+          "med_w": 29.0,
+          "min_adj_diff": 0.931,
+          "min_adj_iou": 0.32,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 1.01,
+          "rel_tx_span": 0.06,
+          "med_h": 51.0,
+          "med_w": 28.0,
+          "min_adj_diff": 0.998,
+          "min_adj_iou": 0.72,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -2.0,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": 0.47,
+          "rel_tx_span": 0.51,
+          "med_h": 37.0,
+          "med_w": 30.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "wisp_caster",
+      "name": "幽灯咒师",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": -4.5,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": -2.0,
+          "rel_tx_span": 0.0,
+          "med_h": 52.0,
+          "med_w": 46.0,
+          "min_adj_diff": 0.51,
+          "min_adj_iou": 0.91,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": -4.5,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.32,
+          "rel_tx_span": 1.82,
+          "med_h": 50.0,
+          "med_w": 49.5,
+          "min_adj_diff": 0.553,
+          "min_adj_iou": 0.74,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 338.0,
+          "durations": [
+            94.0,
+            68.0,
+            80.0,
+            96.0
+          ],
+          "med_rel_foot": -4.5,
+          "rel_foot_span": 0.3,
+          "med_rel_tx": -1.25,
+          "rel_tx_span": 1.5,
+          "med_h": 49.0,
+          "med_w": 50.5,
+          "min_adj_diff": 0.621,
+          "min_adj_iou": 0.59,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 175.0,
+          "durations": [
+            85.0,
+            90.0
+          ],
+          "med_rel_foot": -4.5,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": 0.07,
+          "rel_tx_span": 0.72,
+          "med_h": 52.0,
+          "med_w": 46.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.77,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 385.0,
+          "durations": [
+            110.0,
+            125.0,
+            150.0
+          ],
+          "med_rel_foot": -3.0,
+          "rel_foot_span": 4.0,
+          "med_rel_tx": 0.36,
+          "rel_tx_span": 0.54,
+          "med_h": 38.0,
+          "med_w": 48.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.01,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "elite_ghost",
+      "name": "噬魂煞鬼（精英）",
+      "status": "FAIL",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 375,
+      "issues": [
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "e: rel_torso_x -5.0 -> -0.02 (5.0px)"
+        },
+        {
+          "type": "idle_to_move_tx_jump",
+          "detail": "w: rel_torso_x 5.0 -> 0.02 (5.0px)"
+        }
+      ],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": -3.0,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": -5.0,
+          "rel_tx_span": 0.0,
+          "med_h": 53.5,
+          "med_w": 53.0,
+          "min_adj_diff": 0.358,
+          "min_adj_iou": 0.89,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": -3.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.02,
+          "rel_tx_span": 0.72,
+          "med_h": 49.5,
+          "med_w": 54.5,
+          "min_adj_diff": 0.549,
+          "min_adj_iou": 0.51,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 324.0,
+          "durations": [
+            88.0,
+            64.0,
+            78.0,
+            94.0
+          ],
+          "med_rel_foot": -3.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": -2.7,
+          "rel_tx_span": 5.0,
+          "med_h": 49.5,
+          "med_w": 56.0,
+          "min_adj_diff": 0.546,
+          "min_adj_iou": 0.5,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 175.0,
+          "durations": [
+            85.0,
+            90.0
+          ],
+          "med_rel_foot": -1.5,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": 0.4,
+          "rel_tx_span": 0.18,
+          "med_h": 53.0,
+          "med_w": 53.5,
+          "min_adj_diff": 0.958,
+          "min_adj_iou": 0.75,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 385.0,
+          "durations": [
+            110.0,
+            125.0,
+            150.0
+          ],
+          "med_rel_foot": -1.0,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": -0.13,
+          "rel_tx_span": 1.17,
+          "med_h": 38.0,
+          "med_w": 53.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "elite_jiangshi",
+      "name": "镇煞铜甲僵（精英）",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 743,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 2.0,
+          "rel_tx_span": 0.0,
+          "med_h": 54.5,
+          "med_w": 36.0,
+          "min_adj_diff": 0.079,
+          "min_adj_iou": 0.96,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.09,
+          "rel_tx_span": 0.95,
+          "med_h": 54.0,
+          "med_w": 36.5,
+          "min_adj_diff": 0.732,
+          "min_adj_iou": 0.57,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 356.0,
+          "durations": [
+            104.0,
+            68.0,
+            82.0,
+            102.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.3,
+          "med_rel_tx": 3.15,
+          "rel_tx_span": 4.0,
+          "med_h": 53.0,
+          "med_w": 39.5,
+          "min_adj_diff": 0.715,
+          "min_adj_iou": 0.42,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 175.0,
+          "durations": [
+            85.0,
+            90.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.11,
+          "rel_tx_span": 0.11,
+          "med_h": 54.0,
+          "med_w": 37.0,
+          "min_adj_diff": 0.999,
+          "min_adj_iou": 0.77,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 385.0,
+          "durations": [
+            110.0,
+            125.0,
+            150.0
+          ],
+          "med_rel_foot": -3.0,
+          "rel_foot_span": 4.0,
+          "med_rel_tx": 0.39,
+          "rel_tx_span": 0.98,
+          "med_h": 39.0,
+          "med_w": 38.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "punisher",
+      "name": "白无常（惩戒者）",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 133,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 2.0,
+          "rel_tx_span": 0.0,
+          "med_h": 52.5,
+          "med_w": 41.0,
+          "min_adj_diff": 0.031,
+          "min_adj_iou": 0.9,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": -0.16,
+          "rel_tx_span": 1.93,
+          "med_h": 51.5,
+          "med_w": 38.0,
+          "min_adj_diff": 0.876,
+          "min_adj_iou": 0.43,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 304.0,
+          "durations": [
+            82.0,
+            58.0,
+            72.0,
+            92.0
+          ],
+          "med_rel_foot": -0.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 1.5,
+          "rel_tx_span": 2.5,
+          "med_h": 51.0,
+          "med_w": 39.0,
+          "min_adj_diff": 0.872,
+          "min_adj_iou": 0.28,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 175.0,
+          "durations": [
+            85.0,
+            90.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.48,
+          "rel_tx_span": 0.05,
+          "med_h": 52.0,
+          "med_w": 41.0,
+          "min_adj_diff": 0.945,
+          "min_adj_iou": 0.64,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 385.0,
+          "durations": [
+            110.0,
+            125.0,
+            150.0
+          ],
+          "med_rel_foot": -1.0,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": 0.34,
+          "rel_tx_span": 0.76,
+          "med_h": 38.0,
+          "med_w": 41.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.01,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "boss_magistrate",
+      "name": "纸扎判官（Boss）",
+      "status": "PASS",
+      "frame_size": "96x96",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 5729,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": -0.5,
+          "rel_foot_span": 1.0,
+          "med_rel_tx": -1.0,
+          "rel_tx_span": 0.0,
+          "med_h": 84.5,
+          "med_w": 55.0,
+          "min_adj_diff": 0.189,
+          "min_adj_iou": 0.88,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.6,
+          "rel_tx_span": 0.64,
+          "med_h": 84.0,
+          "med_w": 55.5,
+          "min_adj_diff": 0.535,
+          "min_adj_iou": 0.84,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 388.0,
+          "durations": [
+            108.0,
+            78.0,
+            92.0,
+            110.0
+          ],
+          "med_rel_foot": 0.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 2.25,
+          "rel_tx_span": 8.7,
+          "med_h": 84.0,
+          "med_w": 56.5,
+          "min_adj_diff": 0.557,
+          "min_adj_iou": 0.33,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 190.0,
+          "durations": [
+            78.0,
+            112.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.26,
+          "rel_tx_span": 0.32,
+          "med_h": 84.5,
+          "med_w": 54.5,
+          "min_adj_diff": 0.998,
+          "min_adj_iou": 0.66,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 435.0,
+          "durations": [
+            115.0,
+            135.0,
+            185.0
+          ],
+          "med_rel_foot": -4.0,
+          "rel_foot_span": 3.0,
+          "med_rel_tx": 0.82,
+          "rel_tx_span": 0.22,
+          "med_h": 61.0,
+          "med_w": 57.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.02,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "key": "white_stranger",
+      "name": "白衣异客",
+      "status": "PASS",
+      "frame_size": "64x64",
+      "total_frames": 76,
+      "total_tags": 40,
+      "missing_pivots": 0,
+      "vermilion_pixels": 0,
+      "issues": [],
+      "warnings": [],
+      "sample_e": {
+        "idle": {
+          "count": 4,
+          "total_dur_ms": 640.0,
+          "durations": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 4.5,
+          "rel_tx_span": 0.0,
+          "med_h": 54.5,
+          "med_w": 34.0,
+          "min_adj_diff": 0.132,
+          "min_adj_iou": 0.94,
+          "clipped": 0
+        },
+        "move": {
+          "count": 6,
+          "total_dur_ms": 492.0,
+          "durations": [
+            82.0,
+            85.5,
+            85.5,
+            82.0,
+            78.5,
+            78.5
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.81,
+          "rel_tx_span": 0.79,
+          "med_h": 54.0,
+          "med_w": 35.0,
+          "min_adj_diff": 0.631,
+          "min_adj_iou": 0.7,
+          "clipped": 0
+        },
+        "attack": {
+          "count": 4,
+          "total_dur_ms": 316.0,
+          "durations": [
+            84.0,
+            62.0,
+            76.0,
+            94.0
+          ],
+          "med_rel_foot": -0.15,
+          "rel_foot_span": 0.5,
+          "med_rel_tx": 5.0,
+          "rel_tx_span": 2.4,
+          "med_h": 53.0,
+          "med_w": 38.5,
+          "min_adj_diff": 0.752,
+          "min_adj_iou": 0.34,
+          "clipped": 0
+        },
+        "hit": {
+          "count": 2,
+          "total_dur_ms": 175.0,
+          "durations": [
+            85.0,
+            90.0
+          ],
+          "med_rel_foot": 0.0,
+          "rel_foot_span": 0.0,
+          "med_rel_tx": 0.91,
+          "rel_tx_span": 0.2,
+          "med_h": 54.0,
+          "med_w": 34.0,
+          "min_adj_diff": 0.92,
+          "min_adj_iou": 0.75,
+          "clipped": 0
+        },
+        "death": {
+          "count": 3,
+          "total_dur_ms": 385.0,
+          "durations": [
+            110.0,
+            125.0,
+            150.0
+          ],
+          "med_rel_foot": -1.0,
+          "rel_foot_span": 2.0,
+          "med_rel_tx": 0.6,
+          "rel_tx_span": 0.64,
+          "med_h": 39.0,
+          "med_w": 35.0,
+          "min_adj_diff": 1.0,
+          "min_adj_iou": 0.01,
+          "clipped": 0
+        }
+      }
+    }
+  ]
+}

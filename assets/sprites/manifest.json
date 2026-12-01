@@ -5,8 +5,8 @@
     "aseprite_json": "res://assets/sprites/player_mortal_cel.json",
     "size": 96,
     "fps": 12,
-    "scale": 1,
-    "offset_y": -18
+    "scale": 0.92,
+    "offset_y": -17
   },
   "player_sheng": {
     "path": "res://assets/sprites/player_sheng.png",
@@ -14,8 +14,8 @@
     "aseprite_json": "res://assets/sprites/player_sheng_cel.json",
     "size": 96,
     "fps": 12,
-    "scale": 1,
-    "offset_y": -18
+    "scale": 0.91,
+    "offset_y": -17
   },
   "player_dan": {
     "path": "res://assets/sprites/player_dan.png",
@@ -23,8 +23,8 @@
     "aseprite_json": "res://assets/sprites/player_dan_cel.json",
     "size": 96,
     "fps": 12,
-    "scale": 1,
-    "offset_y": -18
+    "scale": 0.92,
+    "offset_y": -17
   },
   "boss_magistrate": {
     "path": "res://assets/sprites/boss_magistrate.png",
@@ -32,8 +32,8 @@
     "aseprite_json": "res://assets/sprites/boss_magistrate_cel.json",
     "size": 96,
     "fps": 9,
-    "scale": 1.35,
-    "offset_y": -26
+    "scale": 1.64,
+    "offset_y": -33
   },
   "ghost": {
     "path": "res://assets/sprites/ghost.png",
@@ -41,8 +41,8 @@
     "aseprite_json": "res://assets/sprites/ghost_cel.json",
     "size": 64,
     "fps": 10,
-    "scale": 1,
-    "offset_y": -8
+    "scale": 1.52,
+    "offset_y": -15
   },
   "jiangshi": {
     "path": "res://assets/sprites/jiangshi.png",
@@ -50,42 +50,42 @@
     "aseprite_json": "res://assets/sprites/jiangshi_cel.json",
     "size": 64,
     "fps": 9,
-    "scale": 1,
-    "offset_y": -14
+    "scale": 1.66,
+    "offset_y": -21
   },
   "wisp_caster": {
     "path": "res://assets/sprites/wisp_caster.png",
     "size": 64,
     "fps": 9,
-    "scale": 1,
-    "offset_y": -12
+    "scale": 1.58,
+    "offset_y": -18
   },
   "elite_ghost": {
     "path": "res://assets/sprites/elite_ghost.png",
     "size": 64,
     "fps": 8,
-    "scale": 1.35,
-    "offset_y": -12
+    "scale": 1.92,
+    "offset_y": -21
   },
   "elite_jiangshi": {
     "path": "res://assets/sprites/elite_jiangshi.png",
     "size": 64,
     "fps": 7,
-    "scale": 1.3,
-    "offset_y": -18
+    "scale": 2.02,
+    "offset_y": -26
   },
   "punisher": {
     "path": "res://assets/sprites/punisher.png",
     "size": 64,
     "fps": 9,
-    "scale": 1.25,
-    "offset_y": -18
+    "scale": 2.08,
+    "offset_y": -27
   },
   "white_stranger": {
     "path": "res://assets/sprites/white_stranger.png",
     "size": 64,
     "fps": 6,
-    "scale": 1.1,
-    "offset_y": -14
+    "scale": 1.46,
+    "offset_y": -18
   }
 }

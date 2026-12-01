@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "godot_target": "4.7.2 (GL Compatibility)",
-  "generated_at": "2026-11-30T05:14:21Z",
+  "generated_at": "2026-12-01T03:58:42Z",
   "all_passed": true,
   "total_assets": 137,
   "categories_passed": 9,
@@ -9,10 +9,10 @@
   "categories": [
     {
       "id": "sprites_cel",
-      "name": "全角色多向 Cel-Ink 序列帧",
+      "name": "全角色多向 Cel-Ink 序列帧（含像素级帧序列校验）",
       "count": 15,
       "unit": "套角色图集",
-      "detail": "15 角色 · 1608 帧躯干锁点序列（3 主角 8向 + 12 敌怪/Boss/奇人 4向）",
+      "detail": "15 角色 · 1608 帧躯干/足底锁点序列（3 主角 8向 + 12 敌怪/Boss/奇人 4向，0 冻结帧/0 错位/0 违禁朱砂）",
       "passed": true,
       "issues": []
     },
@@ -82,9 +82,9 @@
     {
       "id": "godot_wiring",
       "name": "Godot 4.7.2 运行时脚本接线",
-      "count": 12,
+      "count": 16,
       "unit": "项核心绑定",
-      "detail": "main.gd / world_asset_bank.gd / renderer.gd / hud.gd 全量实机渲染与音画同步",
+      "detail": "main.gd / combat_vfx.gd / world_asset_bank.gd / renderer.gd / hud.gd 全量实机渲染、零漂移与音画同步",
       "passed": true,
       "issues": []
     }

@@ -36,7 +36,7 @@ func setup(target: InkMain) -> void:
 	scenery = make_scenery(20261125)
 	queue_redraw()
 
-func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float, facing: float, tint: Color = Color.WHITE, move_dir: Vector2 = Vector2.ZERO, scale_xy: Vector2 = Vector2.ONE, pos_offset: Vector2 = Vector2.ZERO) -> bool:
+func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float, facing: float, tint: Color = Color.WHITE, move_dir: Vector2 = Vector2.ZERO, scale_xy: Vector2 = Vector2.ONE, pos_offset: Vector2 = Vector2.ZERO, is_moving: bool = false, bridge_time: float = 0.0) -> bool:
 	if sprite_bank == null or not sprite_bank.has_sheet(key):
 		return false
 	var sheet: Dictionary = sprite_bank.get_sheet(key)
@@ -50,23 +50,49 @@ func _try_draw_sprite(key: String, pos: Vector2, state: String, anim_time: float
 		if dir_name == "w" or dir_name == "nw" or dir_name == "sw":
 			if not sprite_bank.has_tag(key, state + "_" + dir_name):
 				flip_x = true
-	var fdata: Dictionary = sprite_bank.get_frame_data(key, state, anim_time, dir_name)
+	var fdata: Dictionary = sprite_bank.get_interpolated_frame_data(key, state, anim_time, dir_name, is_moving, bridge_time) if state == "attack" else sprite_bank.get_frame_data(key, state, anim_time, dir_name)
 	var region: Rect2 = fdata.get("region", Rect2())
 	var frame_w: float = region.size.x if region.size.x > 0.0 else float(sheet.frame_size)
-	var scale_val: float = float(sheet.scale)
-	var draw_sz: float = float(sheet.frame_size) * scale_val
-	var draw_w: float = draw_sz * scale_xy.x
-	var draw_h: float = draw_sz * scale_xy.y
-	var off_y: float = float(sheet.offset_y)
-	var pivot_x: float = float(fdata.get("pivot_x", frame_w * 0.5))
 	var frame_h: float = region.size.y if region.size.y > 0.0 else float(sheet.frame_size)
+	var scale_val: float = float(sheet.scale)
+	# Strict uniform 1:1 scale lock during attack animations to eliminate moving-attack stretch/squash drift
+	var eff_scale: Vector2 = Vector2.ONE if state == "attack" else scale_xy
+	var draw_w: float = frame_w * scale_val * eff_scale.x
+	var draw_h: float = frame_h * scale_val * eff_scale.y
+	var pivot_x: float = float(fdata.get("pivot_x", frame_w * 0.5))
 	var pivot_y: float = float(fdata.get("pivot_y", float(sheet.get("anchor_y", frame_h - 6.0))))
 	var draw_pos: Vector2 = pos + pos_offset
-	var dst_x: float = draw_pos.x - (((frame_w - pivot_x) if flip_x else pivot_x) * scale_val * scale_xy.x)
 	var foot_y: float = draw_pos.y + 12.0
-	var dst_y: float = foot_y - (pivot_y * scale_val * scale_xy.y)
-	var dst := Rect2(dst_x, dst_y, -draw_w if flip_x else draw_w, draw_h)
-	draw_texture_rect_region(tex, dst, region, tint)
+
+	var _draw_layer := func(reg: Rect2, px: float, py: float, alpha_mul: float) -> void:
+		if alpha_mul <= 0.01:
+			return
+		var rw: float = reg.size.x if reg.size.x > 0.0 else frame_w
+		var rh: float = reg.size.y if reg.size.y > 0.0 else frame_h
+		var dw: float = rw * scale_val * eff_scale.x
+		var dh: float = rh * scale_val * eff_scale.y
+		var dx: float = (draw_pos.x + px * scale_val * eff_scale.x) if flip_x else (draw_pos.x - px * scale_val * eff_scale.x)
+		var dy: float = foot_y - (py * scale_val * eff_scale.y)
+		var layer_tint := Color(tint.r, tint.g, tint.b, clampf(tint.a * alpha_mul, 0.0, 1.0))
+		draw_texture_rect_region(tex, Rect2(dx, dy, -dw if flip_x else dw, dh), reg, layer_tint)
+
+	if bool(fdata.get("has_blend", false)):
+		var sec_reg: Rect2 = fdata.get("secondary_region", region)
+		var sec_px: float = float(fdata.get("secondary_pivot_x", pivot_x))
+		var sec_py: float = float(fdata.get("secondary_pivot_y", pivot_y))
+		var sec_alpha: float = float(fdata.get("secondary_alpha", 0.0))
+		var pri_alpha: float = float(fdata.get("primary_alpha", 1.0))
+		if bool(fdata.get("secondary_behind", false)):
+			_draw_layer.call(sec_reg, sec_px, sec_py, sec_alpha)
+			_draw_layer.call(region, pivot_x, pivot_y, pri_alpha)
+		else:
+			_draw_layer.call(region, pivot_x, pivot_y, pri_alpha)
+			_draw_layer.call(sec_reg, sec_px, sec_py, sec_alpha)
+	else:
+		var dst_x: float = (draw_pos.x + pivot_x * scale_val * eff_scale.x) if flip_x else (draw_pos.x - pivot_x * scale_val * eff_scale.x)
+		var dst_y: float = foot_y - (pivot_y * scale_val * eff_scale.y)
+		var dst := Rect2(dst_x, dst_y, -draw_w if flip_x else draw_w, draw_h)
+		draw_texture_rect_region(tex, dst, region, tint)
 	return true
 
 func _draw_soft_glow(pos: Vector2, radius: float, color: Color) -> void:
@@ -130,7 +156,7 @@ func _draw() -> void:
 	_draw_afterimages(palette)
 	_draw_dying_corpses(palette)
 	_draw_y_sorted_world(palette, cam_pos, viewport_size)
-	_draw_combat_vfx(palette)
+	_draw_combat_vfx(palette, view_origin)
 	draw_set_transform(Vector2.ZERO)
 	_draw_moon(palette, viewport_size)
 	_draw_foreground_mist(palette, viewport_size)
@@ -950,11 +976,12 @@ func _draw_player(palette: Dictionary) -> void:
 	if sim.switch_anim_timer > 0.0:
 		var sw_ratio: float = clampf(sim.switch_anim_timer / 0.60, 0.0, 1.0)
 		draw_arc(pos + Vector2(0.0, -10.0), 26.0 + (1.0 - sw_ratio) * 24.0, 0.0, TAU, 28, Color(palette.amber_bright, sw_ratio * 0.62), 2.4, true)
-	var p_dir: Vector2 = sim.player_attack_dir if sim.player_attack_anim > 0.0 else sim.player.get("facing_dir", Vector2(float(sim.player.facing), 0.0))
-	var atk_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(sim.player_attack_anim, sim.player_attack_duration, sim.player_attack_dir, sim.player_attack_style)
+	var hold_aim: bool = sim.player_attack_anim > 0.0 or sim.player_attack_facing_hold > 0.0
+	var p_dir: Vector2 = sim.player_attack_dir if hold_aim else sim.player.get("facing_dir", Vector2(float(sim.player.facing), 0.0))
+	var atk_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(sim.player_attack_anim, sim.player_attack_duration, sim.player_attack_dir, sim.player_attack_style, moving)
 	var p_offset: Vector2 = atk_motion.get("offset", Vector2.ZERO)
 	var p_scale: Vector2 = atk_motion.get("scale", Vector2.ONE)
-	if _try_draw_sprite(p_key, pos, p_state, p_anim_t, float(sim.player.facing), Color.WHITE, p_dir, p_scale, p_offset):
+	if _try_draw_sprite(p_key, pos, p_state, p_anim_t, float(sim.player.facing), Color.WHITE, p_dir, p_scale, p_offset, moving, sim.player.walk * 0.0055):
 		return
 	var bob := sin(sim.player.walk * 0.09) * 2.6 if moving else sin(visual_time * 2.8) * 0.8
 	var stride := sin(sim.player.walk * 0.09) * 5.0 if moving else 0.0
@@ -1089,10 +1116,12 @@ func _draw_enemy(enemy: Dictionary, palette: Dictionary) -> void:
 	var e_state: String = "hit" if flash else ("attack" if is_attacking else "walk")
 	var e_anim_t: float = maxf(0.0, 0.48 - atk_anim) if (e_state == "attack" and atk_anim > 0.0) else (visual_time + anim_phase)
 	var e_atk_dir: Vector2 = enemy.get("attack_dir", sim.player.pos - pos)
-	var e_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(atk_anim, 0.48, e_atk_dir, "enemy") if (e_state == "attack" and atk_anim > 0.0) else {"offset": Vector2.ZERO, "scale": Vector2.ONE}
+	var e_vel: Vector2 = enemy.get("vel", Vector2.ZERO)
+	var e_moving: bool = e_vel.length_squared() > 1.0 or float(enemy.get("charge_active", 0.0)) > 0.0 or float(enemy.get("pounce_active", 0.0)) > 0.0
+	var e_motion: Dictionary = InkCombatVfx.compute_attack_body_motion(atk_anim, 0.48, e_atk_dir, "enemy", e_moving) if (e_state == "attack" and atk_anim > 0.0) else {"offset": Vector2.ZERO, "scale": Vector2.ONE}
 	var e_off: Vector2 = e_motion.get("offset", Vector2.ZERO)
 	var e_scl: Vector2 = e_motion.get("scale", Vector2.ONE)
-	if _try_draw_sprite(kind, pos, e_state, e_anim_t, e_facing, Color(1.4, 1.4, 1.4, 1.0) if flash else Color.WHITE, sim.player.pos - pos, e_scl, e_off):
+	if _try_draw_sprite(kind, pos, e_state, e_anim_t, e_facing, Color(1.4, 1.4, 1.4, 1.0) if flash else Color.WHITE, sim.player.pos - pos, e_scl, e_off, e_moving, visual_time + anim_phase):
 		if float(enemy.get("slow_timer", 0.0)) > 0.0:
 			InkCombatVfx.draw_slow_seal(self, pos, float(enemy.radius), palette, visual_time)
 		if (is_elite or kind == "punisher") and kind != "boss_magistrate":
@@ -1260,7 +1289,7 @@ func _draw_enemy(enemy: Dictionary, palette: Dictionary) -> void:
 		draw_rect(Rect2(bar_pos + Vector2(1.0, 1.0), Vector2((bw - 2.0) * ratio, 3.0)), palette.vermilion)
 
 # --- Combat VFX ---
-func _draw_combat_vfx(palette: Dictionary) -> void:
+func _draw_combat_vfx(palette: Dictionary, view_origin: Vector2 = Vector2.ZERO) -> void:
 	for eb in sim.enemy_bullets:
 		InkCombatVfx.draw_enemy_bullet(self, eb, palette, visual_time)
 	for projectile in sim.projectiles:
@@ -1282,13 +1311,46 @@ func _draw_combat_vfx(palette: Dictionary) -> void:
 				pfx_frame = world_bank.get_system_vfx_frame("sys_realm_shift", prog)
 			if not pfx_frame.is_empty():
 				var spos: Vector2 = slash.get("pos", Vector2.ZERO)
-				var srad: float = maxf(72.0, float(slash.get("radius", 96.0)) * 1.45)
-				draw_texture_rect_region(
-					pfx_frame["texture"],
-					Rect2(spos - Vector2(srad * 0.5, srad * 0.5), Vector2(srad, srad)),
-					pfx_frame["region"],
-					Color(1.0, 1.0, 1.0, 0.82 * (1.0 - prog * 0.35))
-				)
+				var srad_raw: float = float(slash.get("radius", 96.0))
+				if s_face == "sheng":
+					# Rotate and anchor Sheng's baked 8-frame pierce strip directly from sword hand along thrust angle!
+					var ang_s: float = float(slash.get("angle", 0.0))
+					var dir_s: Vector2 = Vector2(cos(ang_s), sin(ang_s))
+					var hand_off: Vector2 = slash.get("hand_offset", Vector2(0.0, -14.0))
+					var hilt_p: Vector2 = spos + hand_off + dir_s * 14.0
+					var beam_len: float = maxf(112.0, srad_raw * 1.08)
+					var beam_h: float = maxf(54.0, float(slash.get("width", 50.0)) * 1.25)
+					var p_enter: float = clampf((prog - 0.08) / 0.10, 0.0, 1.0)
+					var p_exit: float = 1.0 - clampf((prog - 0.62) / 0.38, 0.0, 1.0)
+					var sheng_a: float = 0.86 * p_enter * p_exit
+					if sheng_a > 0.01:
+						draw_set_transform(view_origin + hilt_p + dir_s * (beam_len * 0.48), ang_s)
+						draw_texture_rect_region(
+							pfx_frame["texture"],
+							Rect2(-beam_len * 0.5, -beam_h * 0.5, beam_len, beam_h),
+							pfx_frame["region"],
+							Color(1.0, 1.0, 1.0, sheng_a)
+						)
+						draw_set_transform(view_origin)
+				elif s_face == "dan":
+					var ang_d: float = float(slash.get("angle", 0.0))
+					var srad_d: float = maxf(92.0, srad_raw * 1.55)
+					draw_set_transform(view_origin + spos + Vector2(0.0, -10.0), ang_d)
+					draw_texture_rect_region(
+						pfx_frame["texture"],
+						Rect2(-srad_d * 0.5, -srad_d * 0.5, srad_d, srad_d),
+						pfx_frame["region"],
+						Color(1.0, 1.0, 1.0, 0.82 * (1.0 - prog * 0.35))
+					)
+					draw_set_transform(view_origin)
+				else:
+					var srad: float = maxf(72.0, srad_raw * 1.45)
+					draw_texture_rect_region(
+						pfx_frame["texture"],
+						Rect2(spos - Vector2(srad * 0.5, srad * 0.5), Vector2(srad, srad)),
+						pfx_frame["region"],
+						Color(1.0, 1.0, 1.0, 0.82 * (1.0 - prog * 0.35))
+					)
 	for imp in sim.hit_impacts:
 		InkCombatVfx.draw_hit_impact(self, imp, palette)
 	for pt in sim.particles:

@@ -1,22 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import type {
+  AnimatedPickupsManifestDoc,
+  AnimatedWorldManifestDoc,
   AsepriteSheetDoc,
   CelActorSpec,
   ItemsManifestDoc,
   PixelFxManifestDoc,
+  QaAuditManifestDoc,
+  SfxManifestDoc,
+  UiAssetsManifestDoc,
   WorldManifestDoc,
 } from './types/assets';
 import { AttackVfxStage } from './components/AttackVfxStage';
 import { SpriteSequenceBoard } from './components/SpriteSequenceBoard';
 import { WorldAssetsBoard } from './components/WorldAssetsBoard';
+import { SystemAndHudBoard } from './components/SystemAndHudBoard';
+import { LiveDioramaStage } from './components/LiveDioramaStage';
 
-type WorkbenchTab = 'vfx' | 'sprites' | 'world';
+type WorkbenchTab = 'vfx' | 'sprites' | 'world' | 'system' | 'diorama';
 
 const NAV_TABS: { id: WorkbenchTab; label: string }[] = [
   { id: 'vfx', label: '攻击动效' },
   { id: 'sprites', label: '多向序列帧' },
   { id: 'world', label: '地图与道具' },
+  { id: 'system', label: '机制与界面' },
+  { id: 'diorama', label: '实机合景' },
 ];
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -35,8 +44,14 @@ export const App: React.FC = () => {
   const [sheets, setSheets] = useState<Record<string, AsepriteSheetDoc>>({});
   const [images, setImages] = useState<Record<string, HTMLImageElement>>({});
   const [worldManifest, setWorldManifest] = useState<WorldManifestDoc | null>(null);
+  const [animatedWorldManifest, setAnimatedWorldManifest] = useState<AnimatedWorldManifestDoc | null>(null);
+  const [animatedPickupsManifest, setAnimatedPickupsManifest] = useState<AnimatedPickupsManifestDoc | null>(null);
   const [itemsManifest, setItemsManifest] = useState<ItemsManifestDoc | null>(null);
   const [pixelFxManifest, setPixelFxManifest] = useState<PixelFxManifestDoc | null>(null);
+  const [systemVfxManifest, setSystemVfxManifest] = useState<PixelFxManifestDoc | null>(null);
+  const [uiManifest, setUiManifest] = useState<UiAssetsManifestDoc | null>(null);
+  const [sfxManifest, setSfxManifest] = useState<SfxManifestDoc | null>(null);
+  const [qaAuditManifest, setQaAuditManifest] = useState<QaAuditManifestDoc | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,11 +63,28 @@ export const App: React.FC = () => {
         setLoading(true);
         setError(null);
 
-        const [celRes, worldRes, itemsRes, pixelFxRes] = await Promise.all([
+        const [
+          celRes,
+          worldRes,
+          animWorldRes,
+          animPickupsRes,
+          itemsRes,
+          pixelFxRes,
+          sysVfxRes,
+          uiRes,
+          sfxRes,
+          qaRes,
+        ] = await Promise.all([
           fetch('/assets/sprites/cel_manifest.json'),
           fetch('/assets/world/world_manifest.json'),
+          fetch('/assets/world/animated_world_manifest.json'),
+          fetch('/assets/items/animated_pickups_manifest.json'),
           fetch('/assets/items/items_manifest.json'),
           fetch('/assets/vfx/pixelfx_manifest.json'),
+          fetch('/assets/vfx/system_vfx_manifest.json'),
+          fetch('/assets/ui/ui_manifest.json'),
+          fetch('/assets/audio/sfx_manifest.json'),
+          fetch('/assets/qa_audit_manifest.json'),
         ]);
 
         if (!celRes.ok) throw new Error(`角色图集清单读取失败 (${celRes.status})`);
@@ -61,8 +93,18 @@ export const App: React.FC = () => {
 
         const celJson = (await celRes.json()) as { actors?: CelActorSpec[] };
         const worldJson = (await worldRes.json()) as WorldManifestDoc;
+        const animWorldJson = animWorldRes.ok
+          ? ((await animWorldRes.json()) as AnimatedWorldManifestDoc)
+          : null;
+        const animPickupsJson = animPickupsRes.ok
+          ? ((await animPickupsRes.json()) as AnimatedPickupsManifestDoc)
+          : null;
         const itemsJson = (await itemsRes.json()) as ItemsManifestDoc;
         const pixelFxJson = pixelFxRes.ok ? ((await pixelFxRes.json()) as PixelFxManifestDoc) : null;
+        const sysVfxJson = sysVfxRes.ok ? ((await sysVfxRes.json()) as PixelFxManifestDoc) : null;
+        const uiJson = uiRes.ok ? ((await uiRes.json()) as UiAssetsManifestDoc) : null;
+        const sfxJson = sfxRes.ok ? ((await sfxRes.json()) as SfxManifestDoc) : null;
+        const qaJson = qaRes.ok ? ((await qaRes.json()) as QaAuditManifestDoc) : null;
         const actorList = celJson.actors ?? [];
 
         const sheetEntries = await Promise.all(
@@ -92,8 +134,14 @@ export const App: React.FC = () => {
         setSheets(nextSheets);
         setImages(nextImages);
         setWorldManifest(worldJson);
+        setAnimatedWorldManifest(animWorldJson);
+        setAnimatedPickupsManifest(animPickupsJson);
         setItemsManifest(itemsJson);
         setPixelFxManifest(pixelFxJson);
+        setSystemVfxManifest(sysVfxJson);
+        setUiManifest(uiJson);
+        setSfxManifest(sfxJson);
+        setQaAuditManifest(qaJson);
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : '资源加载失败');
@@ -166,7 +214,7 @@ export const App: React.FC = () => {
       <main className="mx-auto max-w-7xl px-6 py-5">
         {loading ? (
           <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-[#1B272E] bg-[#0D1317] text-sm text-[#9AA8A1]">
-            正在加载 10 套角色图集与渡墨镇资源清单…
+            正在加载 15 套角色图集、动态环境与渡墨镇资源清单…
           </div>
         ) : error ? (
           <div className="rounded-2xl border border-[#7C1E10] bg-[#1A0D0C] p-6 text-sm text-[#FAF6EA]">
@@ -177,11 +225,29 @@ export const App: React.FC = () => {
           <AttackVfxStage actors={actors} sheets={sheets} images={images} />
         ) : activeTab === 'sprites' ? (
           <SpriteSequenceBoard actors={actors} sheets={sheets} images={images} />
-        ) : (
+        ) : activeTab === 'world' ? (
           <WorldAssetsBoard
             worldManifest={worldManifest}
+            animatedWorldManifest={animatedWorldManifest}
+            animatedPickupsManifest={animatedPickupsManifest}
             itemsManifest={itemsManifest}
             pixelFxManifest={pixelFxManifest}
+          />
+        ) : activeTab === 'system' ? (
+          <SystemAndHudBoard
+            actors={actors}
+            sheets={sheets}
+            images={images}
+            systemVfxManifest={systemVfxManifest}
+            uiManifest={uiManifest}
+            sfxManifest={sfxManifest}
+          />
+        ) : (
+          <LiveDioramaStage
+            actors={actors}
+            sheets={sheets}
+            images={images}
+            qaAuditManifest={qaAuditManifest}
           />
         )}
       </main>

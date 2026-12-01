@@ -1,5 +1,6 @@
 {
   "name": "墨夜点灯人",
   "description": "《墨夜点灯人》Godot 4.7.2 原生工程与全角色水墨攻击动效、多向序列帧、地图道具资源实时预览工作台。",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

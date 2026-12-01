@@ -50,3 +50,12 @@ test('getActorPixelFxPalette strictly bans vermilion on heroes and normal enemie
   assert.equal(getActorPixelFxPalette('shanxiao').usesVermilion, true);
   assert.equal(getActorPixelFxPalette('boss_magistrate').usesVermilion, true);
 });
+
+test('player_dan uses luminous zero-vermilion jade-moon palette', () => {
+  const pal = getActorPixelFxPalette('player_dan');
+  assert.equal(pal.usesVermilion, false);
+  assert.equal(pal.primary, '#1B4244');
+  assert.equal(pal.secondary, '#46968A');
+  assert.equal(pal.glow, '#88E2CA');
+  assert.equal(pal.core, '#FAF6EA');
+});

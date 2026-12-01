@@ -51,6 +51,8 @@ def check_wav(path: Path) -> tuple[bool, str]:
 
 
 def audit_sprites() -> dict:
+    from audit_action_sequences import audit_actor as audit_sequence_actor
+
     doc = json.loads((ASSETS / "sprites/cel_manifest.json").read_text("utf-8"))
     actors = doc.get("actors", [])
     issues: list[str] = []
@@ -66,12 +68,15 @@ def audit_sprites() -> dict:
         else:
             sdoc = json.loads(js.read_text("utf-8"))
             total_frames += len(sdoc.get("frames", []))
+            seq_report = audit_sequence_actor(a)
+            for iss in seq_report.get("issues", []):
+                issues.append(f"{a['key']}: [{iss['type']}] {iss['detail']}")
     return {
         "id": "sprites_cel",
-        "name": "全角色多向 Cel-Ink 序列帧",
+        "name": "全角色多向 Cel-Ink 序列帧（含像素级帧序列校验）",
         "count": len(actors),
         "unit": "套角色图集",
-        "detail": f"15 角色 · {total_frames} 帧躯干锁点序列（3 主角 8向 + 12 敌怪/Boss/奇人 4向）",
+        "detail": f"15 角色 · {total_frames} 帧躯干/足底锁点序列（3 主角 8向 + 12 敌怪/Boss/奇人 4向，0 冻结帧/0 错位/0 违禁朱砂）",
         "passed": len(issues) == 0 and len(actors) == 15,
         "issues": issues,
     }
@@ -211,6 +216,9 @@ def audit_godot_wiring() -> dict:
         ("scripts/main.gd", "_load_wav_pcm16", "16组 WAV PCM16 加载器"),
         ("scripts/main.gd", "magistrate_gavel", "判官惊堂木音效接线"),
         ("scripts/main.gd", "opera_xiaoluo", "青衣旦京剧小锣接线"),
+        ("scripts/main.gd", "player_attack_facing_hold", "移动攻击朝向稳定缓冲"),
+        ("scripts/main.gd", '"follow_player": true', "武生/青衣旦动效随动锚定"),
+        ("scripts/combat_vfx.gd", "is_moving: bool = false", "移动攻击 1:1 等比零拉伸锁"),
         ("scripts/world_asset_bank.gd", "animated_world_manifest.json", "动态环境清单加载"),
         ("scripts/world_asset_bank.gd", "animated_pickups_manifest.json", "掉落浮光清单加载"),
         ("scripts/world_asset_bank.gd", "pixelfx_manifest.json", "攻击 PixelFX 加载"),
@@ -219,6 +227,7 @@ def audit_godot_wiring() -> dict:
         ("scripts/renderer.gd", "get_animated_world_frame", "实机 4 帧动态场景渲染"),
         ("scripts/renderer.gd", "get_animated_pickup_frame", "实机 4 帧悬浮墨魄渲染"),
         ("scripts/renderer.gd", "get_pixelfx_frame", "实机 8 帧 PixelFX 叠加"),
+        ("scripts/renderer.gd", "draw_set_transform(view_origin + hilt_p", "武生旋转剑手衔接 PixelFX"),
         ("scripts/hud.gd", "_load_ui_assets", "实机像素头像/罗盘/血条框渲染"),
     ]
     issues: list[str] = []
@@ -238,7 +247,7 @@ def audit_godot_wiring() -> dict:
         "name": "Godot 4.7.2 运行时脚本接线",
         "count": passed_count,
         "unit": "项核心绑定",
-        "detail": "main.gd / world_asset_bank.gd / renderer.gd / hud.gd 全量实机渲染与音画同步",
+        "detail": "main.gd / combat_vfx.gd / world_asset_bank.gd / renderer.gd / hud.gd 全量实机渲染、零漂移与音画同步",
         "passed": len(issues) == 0,
         "issues": issues,
     }

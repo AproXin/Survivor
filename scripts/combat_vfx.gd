@@ -75,58 +75,40 @@ static func _draw_brush_arc(canvas: CanvasItem, center: Vector2, radius: float, 
 		widths.append(thickness * 0.5 * (0.18 + 0.82 * pow(taper, 0.75)))
 	_draw_tapered_ribbon(canvas, spine, widths, fill_col, outline_col, 1.3)
 
-# --- Character Attack Body-Motion Helper (Anticipation -> Lunge -> Squash/Stretch -> Settle) ---
-static func compute_attack_body_motion(anim_remaining: float, anim_duration: float, aim_dir: Vector2, style: String) -> Dictionary:
+# --- Character Attack Body-Motion Helper (Strict Uniform 1:1 Scale · Zero Stretch/Squash Drift) ---
+static func compute_attack_body_motion(anim_remaining: float, anim_duration: float, aim_dir: Vector2, style: String, is_moving: bool = false) -> Dictionary:
 	if anim_remaining <= 0.0 or anim_duration <= 0.001:
 		return {"offset": Vector2.ZERO, "scale": Vector2.ONE}
 	var progress: float = clampf(1.0 - anim_remaining / anim_duration, 0.0, 1.0)
 	var dir_n: Vector2 = aim_dir.normalized() if aim_dir.length_squared() > 0.001 else Vector2.RIGHT
+	# Multi-directional Cel-Ink sprites already contain hand-drawn attack silhouettes;
+	# lock scale strictly to Vector2.ONE and damp positional nudge while moving to prevent anchor drift.
+	var move_damp: float = 0.35 if is_moving else 1.0
 	var lunge_px: float = 0.0
-	var sx: float = 1.0
-	var sy: float = 1.0
 	if style == "sheng":
-		# Crisp fast-sword thrust: brief windup -> sharp 13px dart -> quick snap-back
-		if progress < 0.18:
-			var k: float = progress / 0.18
-			lunge_px = -4.0 * k
-			sx = 1.0 - 0.08 * k
-			sy = 1.0 + 0.07 * k
-		elif progress < 0.48:
-			var k2: float = _ease_out_cubic((progress - 0.18) / 0.30)
-			lunge_px = lerpf(-4.0, 13.5, k2)
-			sx = 1.0 + 0.14 * (1.0 - k2 * 0.35)
-			sy = 1.0 - 0.09 * (1.0 - k2 * 0.35)
+		if progress < 0.16:
+			var k: float = progress / 0.16
+			lunge_px = -1.8 * k
+		elif progress < 0.46:
+			var k2: float = _ease_out_cubic((progress - 0.16) / 0.30)
+			lunge_px = lerpf(-1.8, 4.6, k2)
 		else:
-			var k3: float = _ease_out_quad((progress - 0.48) / 0.52)
-			lunge_px = lerpf(13.5, 0.0, k3)
-			sx = lerpf(1.09, 1.0, k3)
-			sy = lerpf(0.94, 1.0, k3)
+			var k3: float = _ease_out_quad((progress - 0.46) / 0.54)
+			lunge_px = lerpf(4.6, 0.0, k3)
 	elif style == "dan":
-		# Flowing water-sleeve twirl: wide stance bloom + smooth lateral glide
 		var arc_wave: float = sin(progress * PI)
-		lunge_px = arc_wave * 8.0
-		sx = 1.0 + arc_wave * 0.11
-		sy = 1.0 - arc_wave * 0.07
+		lunge_px = arc_wave * 3.2
 	elif style == "lantern_fireball" or style == "lantern_cone":
-		# Lantern fireball cast: brief draw-back -> crisp forward lantern thrust & recoil settle
 		if progress < 0.22:
 			var k: float = progress / 0.22
-			lunge_px = -3.5 * k
-			sx = 1.0 - 0.06 * k
-			sy = 1.0 + 0.07 * k
+			lunge_px = -1.5 * k
 		else:
 			var k2: float = (progress - 0.22) / 0.78
-			var peak: float = sin(k2 * PI)
-			lunge_px = peak * 10.0
-			sx = 1.0 + peak * 0.09
-			sy = 1.0 - peak * 0.06
+			lunge_px = sin(k2 * PI) * 3.6
 	else:
-		# Generic enemy strike lunge
 		var p: float = sin(progress * PI)
-		lunge_px = p * 8.5
-		sx = 1.0 + p * 0.10
-		sy = 1.0 - p * 0.07
-	return {"offset": dir_n * lunge_px, "scale": Vector2(sx, sy)}
+		lunge_px = p * 4.5
+	return {"offset": dir_n * (lunge_px * move_damp), "scale": Vector2.ONE}
 
 # --- Ground Telegraphs & AoE Formations (Kind-Aware!) ---
 static func draw_ground_aoe(canvas: CanvasItem, aoe: Dictionary, palette: Dictionary, visual_time: float, title_font: Font) -> void:
@@ -438,36 +420,71 @@ static func draw_slash(canvas: CanvasItem, slash: Dictionary, palette: Dictionar
 			_draw_brush_arc(canvas, pos, r_front, ang_l - cone_h, ang_l + cone_h, 12.0 * alpha + 2.0, Color(amber, 0.65 * alpha), Color(amber_dark, 0.45 * alpha), 18)
 
 		"sheng":
-			# 武生 · 净面快剑: razor-sharp ink-lance thrust ribbon + dry-brush streak + pierce cross-glints
+			# 武生 · 净面快剑: 3-phase seamless hilt-anchored thrust (0-20% hilt glint -> 8-68% unbroken dragon lance -> 52-100% crisp dissipate)
 			var ang_s: float = float(slash.get("angle", 0.0))
 			var r_s: float = float(slash.get("radius", 135.0))
 			var dir_s: Vector2 = Vector2(cos(ang_s), sin(ang_s))
 			var perp_s: Vector2 = Vector2(-dir_s.y, dir_s.x)
-			var eu_s: float = _ease_out_cubic(u)
-			var head_dist: float = r_s * (0.34 + eu_s * 0.76)
-			var tail_dist: float = r_s * maxf(0.0, eu_s * 0.48 - 0.14)
-			var start_p: Vector2 = pos + dir_s * tail_dist
-			var mid_p: Vector2 = pos + dir_s * lerpf(tail_dist, head_dist, 0.62)
-			var tip_p: Vector2 = pos + dir_s * head_dist
-			# Wide outer ink-wash dry-brush lance envelope
-			var outer_spine: PackedVector2Array = PackedVector2Array([start_p, mid_p, tip_p])
-			var outer_w: PackedFloat32Array = PackedFloat32Array([2.5 * alpha, (15.5 * alpha + 2.5), 1.0])
-			_draw_tapered_ribbon(canvas, outer_spine, outer_w, Color(ink_slate, 0.56 * alpha), Color(grey_light, 0.48 * alpha), 1.2)
-			# Crisp silver-white sword-light beam core
-			var core_w: PackedFloat32Array = PackedFloat32Array([1.2 * alpha, (6.5 * alpha + 1.2), 0.6])
-			_draw_tapered_ribbon(canvas, outer_spine, core_w, Color(bone_bright, 0.96 * alpha))
-			# Twin parallel speed-lines flanking the thrust
-			var line_off: float = 11.0 + u * 6.0
-			canvas.draw_line(start_p + perp_s * line_off, mid_p + perp_s * (line_off * 0.72), Color(bone, 0.52 * alpha), 1.6)
-			canvas.draw_line(start_p - perp_s * line_off, mid_p - perp_s * (line_off * 0.72), Color(grey_light, 0.48 * alpha), 1.4)
-			# Razor diamond glint at lance tip
-			_draw_cross_spark(canvas, tip_p, (14.0 * alpha + 3.0), ang_s, Color(bone_bright, 0.92 * alpha), Color(bone_bright, alpha))
+			var hand_off: Vector2 = slash.get("hand_offset", Vector2(0.0, -14.0))
+			var hilt_pos: Vector2 = pos + hand_off + dir_s * 14.0
+
+			# Phase 1 (0% -> 20%): Iaijutsu hilt gather flash bridging seamlessly into thrust emergence
+			if u < 0.22:
+				var gp: float = clampf(u / 0.22, 0.0, 1.0)
+				var ga: float = sin(gp * PI)
+				canvas.draw_arc(hilt_pos, lerpf(19.0, 4.0, gp), 0.0, TAU, 18, Color(bone_bright, 0.82 * ga), 2.2, true)
+				_draw_cross_spark(canvas, hilt_pos, 16.0 * ga + 3.0, ang_s, Color(bone, 0.90 * ga), Color(bone_bright, ga))
+
+			# Phase 2 & 3 (8% -> 100%): Unbroken hilt-connected lance -> smooth follow-through sweep
+			if u >= 0.08:
+				var thrust_u: float = clampf((u - 0.08) / 0.34, 0.0, 1.0)
+				var eu_s: float = _ease_out_cubic(thrust_u)
+				var enter_a: float = clampf((u - 0.08) / 0.09, 0.0, 1.0)
+				var exit_a: float = 1.0 - pow(clampf((u - 0.56) / 0.44, 0.0, 1.0), 1.35)
+				var beam_a: float = enter_a * exit_a
+				if beam_a > 0.01:
+					var head_dist: float = r_s * (0.24 + eu_s * 0.84)
+					var tail_u: float = clampf((u - 0.50) / 0.50, 0.0, 1.0)
+					var tail_dist: float = head_dist * _ease_out_quad(tail_u) * 0.62
+					var start_p: Vector2 = hilt_pos + dir_s * tail_dist
+					var mid_p: Vector2 = hilt_pos + dir_s * lerpf(tail_dist, head_dist, 0.58)
+					var tip_p: Vector2 = hilt_pos + dir_s * head_dist
+
+					# Sword-hilt collar glow while beam is rooted at sword hand
+					if tail_u < 0.45:
+						var collar_a: float = beam_a * (1.0 - tail_u / 0.45)
+						canvas.draw_circle(hilt_pos + dir_s * 4.0, 7.5 * collar_a + 2.0, Color(bone_bright, 0.72 * collar_a))
+
+					# Wide outer ink-wash dry-brush lance envelope (full width from hilt!)
+					var outer_spine: PackedVector2Array = PackedVector2Array([start_p, mid_p, tip_p])
+					var outer_w: PackedFloat32Array = PackedFloat32Array([7.5 * beam_a + 1.5, 16.0 * beam_a + 2.4, 1.2])
+					_draw_tapered_ribbon(canvas, outer_spine, outer_w, Color(ink_slate, 0.68 * beam_a), Color(grey_light, 0.56 * beam_a), 1.2)
+					# Crisp silver-white sword-light beam core
+					var core_w: PackedFloat32Array = PackedFloat32Array([3.8 * beam_a + 0.8, 7.2 * beam_a + 1.2, 0.7])
+					_draw_tapered_ribbon(canvas, outer_spine, core_w, Color(bone_bright, 0.98 * beam_a))
+
+					# 2 crisp forward-swept supersonic wind-crescent sheaths along the blade axis
+					for ring_i in range(2):
+						var ratio_r: float = 0.34 if ring_i == 0 else 0.72
+						if thrust_u >= ratio_r * 0.65:
+							var rg: float = clampf((thrust_u - ratio_r * 0.55) * 2.2, 0.0, 1.0)
+							var rc: Vector2 = hilt_pos + dir_s * (head_dist * ratio_r)
+							var rad_r: float = 12.0 + rg * (16.0 - float(ring_i) * 3.0)
+							_draw_brush_arc(canvas, rc, rad_r, ang_s - 1.05, ang_s + 1.05, 4.2 * beam_a + 1.0, Color(bone_bright, 0.88 * beam_a), Color(ink_deep, 0.62 * beam_a), 10)
+
+					# Twin parallel speed-lines flanking the thrust
+					var line_off: float = 10.0 + u * 5.0
+					canvas.draw_line(start_p + perp_s * line_off, mid_p + perp_s * (line_off * 0.68), Color(bone, 0.56 * beam_a), 1.6)
+					canvas.draw_line(start_p - perp_s * line_off, mid_p - perp_s * (line_off * 0.68), Color(grey_light, 0.50 * beam_a), 1.4)
+					# Razor diamond glint at lance tip
+					_draw_cross_spark(canvas, tip_p, 15.0 * beam_a + 3.0, ang_s, Color(bone_bright, 0.94 * beam_a), Color(bone_bright, beam_a))
+
 			# Secondary cross-glints at each pierced enemy position
 			var pierce_pts: Array = slash.get("pierce_points", [])
 			for raw_pp in pierce_pts:
 				if typeof(raw_pp) == TYPE_VECTOR2:
 					var pp: Vector2 = raw_pp
-					_draw_cross_spark(canvas, pp, (16.0 * alpha + 4.0), ang_s + 0.785, Color(bone, 0.85 * alpha), Color(bone_bright, alpha))
+					_draw_cross_spark(canvas, pp, 16.0 * alpha + 4.0, ang_s + 0.785, Color(bone, 0.85 * alpha), Color(bone_bright, alpha))
 
 		"dan":
 			# 青衣旦 · 水袖回风: twin flowing S-curve silk ribbons across 220° + wind-vortex knockback arcs

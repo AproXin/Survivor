@@ -72,6 +72,7 @@ var player_attack_anim: float = 0.0
 var player_attack_duration: float = 0.48
 var player_attack_style: String = "lantern_fireball"
 var player_attack_dir: Vector2 = Vector2.RIGHT
+var player_attack_facing_hold: float = 0.0
 var dan_sweep_sign: float = 1.0
 var player_flip_anim: float = 0.0
 var dual_landmarks: Array = InkData.dual_realm_landmarks()
@@ -523,6 +524,7 @@ func _reset_run_state() -> void:
 	player_attack_duration = 0.48
 	player_attack_style = "lantern_fireball"
 	player_attack_dir = Vector2.RIGHT
+	player_attack_facing_hold = 0.0
 	dan_sweep_sign = 1.0
 	player_flip_anim = 0.0
 	dual_landmarks = InkData.dual_realm_landmarks()
@@ -749,6 +751,7 @@ func step(dt: float) -> void:
 	switch_anim_timer = maxf(0.0, switch_anim_timer - dt)
 	switch_cooldown = maxf(0.0, switch_cooldown - dt)
 	player_attack_anim = maxf(0.0, player_attack_anim - dt)
+	player_attack_facing_hold = maxf(0.0, player_attack_facing_hold - dt)
 	player_flip_anim = maxf(0.0, player_flip_anim - dt)
 	invuln = maxf(0.0, invuln - dt)
 	attack_timer = maxf(0.0, attack_timer - dt)
@@ -767,7 +770,7 @@ func step(dt: float) -> void:
 	player.pos += player.vel * dt
 	player.pos.x = clampf(player.pos.x, -InkData.WORLD_HALF, InkData.WORLD_HALF)
 	player.pos.y = clampf(player.pos.y, -InkData.WORLD_HALF, InkData.WORLD_HALF)
-	if absf(move.x) > 0.01:
+	if absf(move.x) > 0.01 and player_attack_anim <= 0.0:
 		player.facing = signf(move.x)
 	if move.length_squared() > 0.01:
 		player.facing_dir = move.normalized()
@@ -1276,9 +1279,10 @@ func update_combat(dt: float) -> void:
 			player_attack_duration = 0.42
 			player_attack_style = "lantern_fireball"
 			player_attack_dir = aim_dir
+			player_attack_facing_hold = 0.56
 			if absf(aim_dir.x) > 0.15:
 				player.facing = signf(aim_dir.x)
-			var lantern_origin: Vector2 = p_pos + Vector2(20.0 * float(player.facing), -14.0)
+			var lantern_origin: Vector2 = p_pos + aim_dir * 20.0 + Vector2(0.0, -14.0)
 			var max_flight: float = clampf((fire_range + 48.0) / maxf(120.0, proj_speed), 0.35, 1.35)
 			slashes.append({
 				"pos": lantern_origin,
@@ -1336,6 +1340,7 @@ func update_combat(dt: float) -> void:
 				player_attack_duration = 0.36
 				player_attack_style = "sheng"
 				player_attack_dir = dir
+				player_attack_facing_hold = 0.52
 				if absf(dir.x) > 0.15:
 					player.facing = signf(dir.x)
 				var pierce_pts: Array[Vector2] = []
@@ -1346,27 +1351,29 @@ func update_combat(dt: float) -> void:
 						hit_impacts.append({
 							"pos": ep_s,
 							"angle": dir_angle,
-							"life": 0.20,
-							"max_life": 0.20,
+							"life": 0.24,
+							"max_life": 0.24,
 							"kind": "sheng",
-							"scale": 1.05,
+							"scale": 1.08,
 						})
 				afterimages.append({
-					"pos": p_pos - dir * 8.0,
+					"pos": p_pos - dir * 6.0,
 					"realm": realm,
 					"face": face,
 					"facing": player.facing,
-					"life": 0.18,
-					"max_life": 0.18,
+					"life": 0.16,
+					"max_life": 0.16,
 				})
 				slashes.append({
 					"pos": p_pos,
 					"radius": sword_range,
 					"width": half_width * 2.0,
 					"angle": dir_angle,
+					"hand_offset": Vector2(0.0, -14.0),
+					"follow_player": true,
 					"pierce_points": pierce_pts,
-					"life": 0.24,
-					"max_life": 0.24,
+					"life": 0.36,
+					"max_life": 0.36,
 					"face": "sheng",
 				})
 				chosen.sort()
@@ -1392,14 +1399,16 @@ func update_combat(dt: float) -> void:
 		player_attack_duration = 0.48
 		player_attack_style = "dan"
 		player_attack_dir = Vector2(cos(aim_angle), sin(aim_angle))
+		player_attack_facing_hold = 0.60
 		slashes.append({
 			"pos": p_pos,
 			"radius": dan_r,
 			"angle": aim_angle,
 			"cone_rad": half_arc * 2.0,
 			"sweep_sign": dan_sweep_sign,
-			"life": 0.38,
-			"max_life": 0.38,
+			"follow_player": true,
+			"life": 0.44,
+			"max_life": 0.44,
 			"face": "dan",
 		})
 		play_sfx("sleeve")
@@ -1752,6 +1761,8 @@ func update_effects(dt: float) -> void:
 			projectiles.remove_at(i)
 	for i in range(slashes.size() - 1, -1, -1):
 		slashes[i].life -= dt
+		if bool(slashes[i].get("follow_player", false)):
+			slashes[i].pos = player.pos
 		if slashes[i].life <= 0.0:
 			slashes.remove_at(i)
 	for i in range(hit_impacts.size() - 1, -1, -1):

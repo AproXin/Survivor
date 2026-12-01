@@ -2,7 +2,7 @@ export interface CelActorSpec {
   key: string;
   name: string;
   role: string;
-  category: 'hero' | 'day_enemy' | 'day_elite' | 'night_enemy' | 'boss';
+  category: 'hero' | 'day_enemy' | 'day_elite' | 'night_enemy' | 'night_elite' | 'boss' | 'npc';
   size: number;
   scale: number;
   offset_y: number;
@@ -34,11 +34,21 @@ export interface AsepriteTagEntry {
   frames?: number[];
 }
 
+export interface AttackOriginEntry {
+  pivot_x: number;
+  pivot_y: number;
+  idle_ref_x: number;
+  idle_ref_y: number;
+  entry_drift_x: number;
+  entry_drift_y: number;
+}
+
 export interface AsepriteSheetDoc {
   frames: AsepriteFrameEntry[];
   meta?: {
     frameTags?: AsepriteTagEntry[];
     anchor?: { x: number; y: number };
+    attack_origin?: Record<string, AttackOriginEntry>;
   };
 }
 
@@ -61,6 +71,24 @@ export interface WorldManifestDoc {
   buildings: WorldAssetEntry[];
   props: WorldAssetEntry[];
   landmarks: WorldAssetEntry[];
+}
+
+export interface AnimatedWorldEntry {
+  id: string;
+  name: string;
+  zone: string;
+  file: string;
+  res_path: string;
+  frame_w: number;
+  frame_h: number;
+  frames: number;
+  fps: number;
+  desc: string;
+}
+
+export interface AnimatedWorldManifestDoc {
+  version: string;
+  items: AnimatedWorldEntry[];
 }
 
 export interface ItemsManifestDoc {
@@ -87,3 +115,81 @@ export interface PixelFxManifestDoc {
   inspired_by: string;
   effects: PixelFxAssetEntry[];
 }
+
+export interface UiAssetEntry {
+  id: string;
+  name: string;
+  kind: 'portrait' | 'hud';
+  file: string;
+  res_path: string;
+  width: number;
+  height: number;
+  desc: string;
+}
+
+export interface UiAssetsManifestDoc {
+  version: string;
+  portraits: UiAssetEntry[];
+  hud_slices: UiAssetEntry[];
+}
+
+export interface AnimatedPickupEntry {
+  id: string;
+  source_id: string;
+  name: string;
+  file: string;
+  res_path: string;
+  frame_w: number;
+  frame_h: number;
+  frames: number;
+  fps: number;
+  allow_vermilion: boolean;
+  desc: string;
+}
+
+export interface AnimatedPickupsManifestDoc {
+  version: string;
+  items: AnimatedPickupEntry[];
+}
+
+export interface SfxEntry {
+  key: string;
+  id: string;
+  name: string;
+  category: 'combat' | 'system' | 'elite';
+  file: string;
+  res_path: string;
+  duration_ms: number;
+  sample_rate: number;
+  waveform: number[];
+  desc: string;
+}
+
+export interface SfxManifestDoc {
+  version: string;
+  format: string;
+  items: SfxEntry[];
+}
+
+export interface QaAuditCategory {
+  id: string;
+  name: string;
+  count: number;
+  unit: string;
+  detail: string;
+  passed: boolean;
+  issues: string[];
+}
+
+export interface QaAuditManifestDoc {
+  version: string;
+  godot_target: string;
+  generated_at: string;
+  all_passed: boolean;
+  total_assets: number;
+  categories_passed: number;
+  categories_total: number;
+  categories: QaAuditCategory[];
+}
+
+
